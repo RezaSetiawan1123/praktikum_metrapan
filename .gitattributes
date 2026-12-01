@@ -1,0 +1,10 @@
+# Akhir baris DIPAKSA LF untuk semua berkas teks.
+#
+# Repo ini disusun di Windows tapi dijalankan di Debian. Tanpa aturan ini,
+# Git di Windows bisa menulis CRLF waktu checkout, dan di Linux itu memunculkan
+# galat yang sebabnya tidak kelihatan, misalnya shebang yang tidak dikenali.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.grib2 binary

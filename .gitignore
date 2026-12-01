@@ -1,0 +1,14 @@
+# Keluaran pipeline TIDAK ikut repo. Data dimasak ulang oleh GitHub Actions
+# lalu diterbitkan langsung ke Pages, jadi menyimpannya di sini cuma membuat
+# riwayat repo membengkak tanpa guna.
+frontend/data/output/gfs/*
+!frontend/data/output/gfs/.gitkeep
+
+# GRIB mentah, sementara, dihapus sendiri sesudah diolah.
+backend/data/
+
+# Bawaan Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
