@@ -714,7 +714,7 @@ function terapkanFiturModel() {
    Urutannya menurut KETINGGIAN, bukan menurut angka tekanan, jadi makin ke
    bawah daftar makin tinggi tempatnya di atmosfer. Angka tekanan justru
    mengecil ke arah sana, dan daftar yang diurutkan menurut angka akan terbaca
-   terbalik oleh orang yang terbiasa membaca peta udara atas. */
+   terbalik oleh orang yang terbbiasa membaca peta udara atas. */
 const LEVEL_PAJANGAN = [
   { label: "900 hPa" },
   { label: "700 hPa" },
@@ -1646,10 +1646,12 @@ function setPlay(on) {
 
    288 bingkai memberi 156 ms, dan itu kira kira kecepatan film awan satelit
    yang biasa dilihat orang. */
+let speedMult = 1;
 const PUTAR_MS = 45000, PUTAR_MIN = 120, PUTAR_MAKS = 1100;
 function jedaPutar() {
   const n = (frames && frames.length) || 1;
-  return Math.max(PUTAR_MIN, Math.min(PUTAR_MAKS, Math.round(PUTAR_MS / n)));
+  const dasar = Math.max(PUTAR_MIN, Math.min(PUTAR_MAKS, Math.round(PUTAR_MS / n)));
+  return Math.max(PUTAR_MIN, Math.round(dasar / speedMult));
 }
 function togglePlay() { setPlay(!playing); }
 
@@ -2601,9 +2603,47 @@ function renderSearch(q) {
     ? res.map((p) => `<div class="search-item" data-lat="${p.lat}" data-lon="${p.lon}">${p.n}</div>`).join("")
     : '<div class="search-empty">Tak ada hasil</div>';
 }
+let searchPin = null;
+
+function formatKoordinat(lat, lon) {
+  const ns = lat >= 0 ? "LU" : "LS";
+  const ew = lon >= 0 ? "BT" : "BB";
+  return `${Math.abs(lat).toFixed(2)}° ${ns}, ${Math.abs(lon).toFixed(2)}° ${ew}`;
+}
+
+function hapusPinPencarian() {
+  if (searchPin) {
+    map.removeLayer(searchPin);
+    searchPin = null;
+  }
+}
+
 function pickPlace(lat, lon, name) {
+  hapusPinPencarian();
   map.setView([lat, lon], 8, { animate: true });
   $("search-box")?.classList.remove("open");
+
+  const ikonPin = L.divIcon({
+    className: "reza-pin-wrap",
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
+    popupAnchor: [0, -10],
+    html: '<div class="reza-pin"></div>',
+  });
+
+  searchPin = L.marker([lat, lon], { icon: ikonPin, pane: "cityicons" }).addTo(map);
+  searchPin.bindPopup(
+    `<div class="reza-pop-box">` +
+      `<div class="reza-pop-title">${escHtml(name)}</div>` +
+      `<div class="reza-pop-coord">${formatKoordinat(lat, lon)}</div>` +
+      `<button type="button" class="reza-pop-clear" id="clear-pin-btn">Hapus pin</button>` +
+    `</div>`,
+    { className: "reza-popup", closeButton: false }
+  ).openPopup();
+
+  searchPin.on("popupopen", () => {
+    $("clear-pin-btn")?.addEventListener("click", hapusPinPencarian, { once: true });
+  });
 }
 
 // ================= LABEL & IKON KONDISI PER KOTA =================
@@ -3489,6 +3529,68 @@ async function init() {
     }
     $("panel-toggle")?.addEventListener("click", togglePanels);
     $("play-btn")?.addEventListener("click", togglePlay);
+
+    // Tombol step frame (< / >) & kecepatan putar (1x / 2x)
+    $("prev-btn")?.addEventListener("click", () => {
+      if (!frames.length) return;
+      setPlay(false);
+      showFrame(current - 1);
+    });
+    $("next-btn")?.addEventListener("click", () => {
+      if (!frames.length) return;
+      setPlay(false);
+      showFrame(current + 1);
+    });
+    $("speed-btn")?.addEventListener("click", () => {
+      speedMult = speedMult === 1 ? 2 : 1;
+      const sb = $("speed-btn");
+      if (sb) {
+        sb.textContent = speedMult + "x";
+        sb.classList.toggle("fast", speedMult > 1);
+      }
+      toast(`Kecepatan animasi: ${speedMult}x`);
+    });
+
+    // Reset tampilan peta ke bingkai awal
+    $("reset-view-btn")?.addEventListener("click", () => {
+      hapusPinPencarian();
+      bingkaiUlang?.();
+      toast("Tampilan peta direset");
+    });
+
+    // Live koordinat kursor di atas slider kiri bawah
+    const coordEl = $("cursor-coords");
+    if (coordEl && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      map.on("mousemove", (e) => {
+        coordEl.textContent = formatKoordinat(e.latlng.lat, e.latlng.lng);
+      });
+      map.getContainer().addEventListener("mouseleave", () => {
+        coordEl.textContent = "";
+      });
+    }
+
+    // Pintasan keyboard: Spasi (Play/Pause), Panah Kiri/Kanan (Frame), '/' (Cari kota)
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === " " && frames.length) {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "ArrowLeft" && frames.length) {
+        e.preventDefault();
+        setPlay(false);
+        showFrame(current - 1);
+      } else if (e.key === "ArrowRight" && frames.length) {
+        e.preventDefault();
+        setPlay(false);
+        showFrame(current + 1);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        loadPlaces();
+        $("search-input")?.focus();
+      }
+    });
+
     buildTicks(); // label tanggal/jam WIB di bawah slider
 
     // Tombol zoom neubrutalist → kontrol peta
@@ -3504,6 +3606,7 @@ async function init() {
     map.on("zoomend", applyLabelTiles);   // ambang label CARTO vs label kota sendiri
 
     // "Cuaca lokasi saya" — geolokasi browser → buka detail di titik pengguna
+    // "Cuaca lokasi saya" — geolokasi browser → buka detail di titik pengguna
     $("geo-btn")?.addEventListener("click", () => {
       const btn = $("geo-btn");
       if (!navigator.geolocation) { alert("Browser tidak mendukung geolokasi."); return; }
@@ -3516,7 +3619,7 @@ async function init() {
             alert("Lokasi kamu di luar cakupan peta (Asia–Pasifik).");
             return;
           }
-          map.setView([latitude, longitude], 8, { animate: true });
+          pickPlace(latitude, longitude, "Lokasi Saya");
         },
         () => { btn.classList.remove("active"); alert("Tidak bisa mengakses lokasi. Izinkan akses lokasi di browser."); },
         { enableHighAccuracy: true, timeout: 8000 }
@@ -3814,7 +3917,3 @@ let ausmiBase = null, ausmiCari = null;
    TIGA deret sekaligus, mentah, halus, dan klimatologi, plus garis nol yang
    harus tepat sebab tanda indeks inilah yang punya arti. Memaksanya masuk ke
    sana berarti menambah cabang di fungsi yang dipakai belasan grafik lain. */
-
-
-
-
