@@ -1,25 +1,62 @@
-:root{--skyTint:#42617e;--mc-panel:color-mix(in srgb,var(--skyTint) 38%,#0b243c);--mc-field:#112d46;--mc-fg:#f7fbff;--mc-edge:#ffffff38;--mc-accent:#93f3df;--mc-muted:#d2e4f4}
-body{font-family:"Segoe UI",Arial,sans-serif;color:var(--mc-fg)}
-body:not(:has(#atmos)):not(:has(#stage)){background:linear-gradient(165deg,var(--skyTint),#10283e 85%) fixed}
-body:has(#atmos){--glass:color-mix(in srgb,var(--mc-panel) 85%,transparent)}
-body:has(#atmos) header{background:color-mix(in srgb,var(--skyTint) 72%,#10283e)!important}
-body:not(:has(#stage)) :is(article,aside,.brief,dialog,.card,.step,nav#months,.switch,.more,#pick,#drop,.panel:not(.map),#results){background:var(--mc-panel);border-color:var(--mc-edge);color:var(--mc-fg)}
-body:not(:has(#stage)) :is(article,aside,.brief,.card,dialog,.panel:not(.map)){border-radius:19px}
-body:not(:has(#stage)) :is(.tools,nav#months,.switch,.legend,#legend,.more,.filters,#pick,.range,.rainstrip,footer){border-color:var(--mc-edge);color:var(--mc-fg)}
-body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip){background:var(--mc-panel)}
-body:not(:has(#stage)) :is(select,input:not([type=checkbox],[type=range]),.tools select,#pick select,.more select,.tools button,header button,.reset,.zoom button,.ctl button,#parts button,nav#months button,.switch button,.rainstrip button,.step,#drop button,#results button,.mini,.close,.bar,#geo,#q){background:var(--mc-field)!important;color:var(--mc-fg)!important;border-color:var(--mc-edge);border-radius:10px}
-body:not(:has(#stage)) :is(nav#months button.on,.switch button.on,#parts button.on,.bar.active,.step.chosen,.card.active,.rainstrip button[aria-pressed=true],#drop button:hover,#results button:hover,button:not(:disabled):hover){background:#146762!important;color:#fff!important;box-shadow:inset 0 0 0 1px #8dede2}
-body:not(:has(#stage)) :is(.stat,.tipbox,.hint,.badge,.stamp,#tip,#read){background:#122d45!important;color:white!important;border-color:var(--mc-edge)}
-body:not(:has(#stage)) :is(.intro,.source,.smallnote,.key,.sub,.desc,.storynote,.gray,.muted,small,.foot,#meta,.step span,footer,.brief p,.hint p,.stat p,.card small,.tools label,.stat b,#desc,#reason){color:var(--mc-muted)!important}
-body:not(:has(#stage)) :is(.label,.step b,.number,.number span,.card b,.key b,.bar b,.range label,#measure,#maptitle,.stamp b,.stamp small,aside h2,aside h3,dialog p){color:var(--mc-fg)!important}
-body:not(:has(#stage)) :is(.ey,#axis,.big,.textlink,.foot a,footer a,dialog a){color:var(--mc-accent)!important}
-body:not(:has(#stage)) input::placeholder{color:#cfe2f3;opacity:1}
-body:not(:has(#stage)) :is(button,select,input,a):focus-visible{outline:2px solid #b7fff5;outline-offset:2px}
-body:not(:has(#stage)) .rule{border-color:#daefff}
-body:not(:has(#stage)) #drop{z-index:50}
-body:not(:has(#stage)) select option{color:white;background:#112d46}
+/* Shared light surfaces. Data colours belong to their own scales. */
+:root{
+ color-scheme:light;--skyTint:#87ccec;--mc-panel:#fff;--mc-field:#f4f9fc;--mc-fg:#163750;
+ --mc-edge:#cddfe9;--mc-accent:#046f69;--mc-muted:#48677b;--selected:#d5f6ed;
+ --shadow:0 5px 20px #184c7110;
+}
+body{font-family:"Segoe UI",Arial,sans-serif;--teal:var(--mc-accent);--dim:var(--mc-muted);--line:var(--mc-edge)}
+body:not(:has(#stage)){color:var(--mc-fg);background:linear-gradient(160deg,#e0f4ff,#f6fafc 64%,#e9faf6) fixed}
+body:has(#atmos){--glass:#ffffffed;background:#f4fbff}
+body #atmos{opacity:.23;filter:saturate(1.4)}
+body:has(#atmos) header{background:#fffffff5!important;border-bottom:1px solid var(--mc-edge);box-shadow:var(--shadow);text-shadow:none}
+body:not(:has(#stage)) :is(article,aside,.brief,dialog,.card,.step,nav#months,.switch,.more,#pick,#drop,.panel:not(.map),#results,#plant-rule){background:var(--mc-panel);border-color:var(--mc-edge);color:var(--mc-fg);box-shadow:var(--shadow);border-radius:18px}
+body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip,.filters,footer){border-color:var(--mc-edge);color:var(--mc-fg)}
+body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip){background:#fff}
+body:not(:has(#stage)) :is(button,select,input:not([type=checkbox],[type=range]),#atlas .expand,#geo,#q,#timeline button,#bars button,#indices button,#mt-tabs button,#key [data-slot]){background:var(--mc-field)!important;color:var(--mc-fg)!important;border-color:var(--mc-edge);border-radius:11px}
+body:not(:has(#stage)) :is(button:not(:disabled):hover,#key button:not(:disabled):hover,#timeline button:hover,#indices button:hover,#bars button:hover){background:#e4f3fc!important;color:#104a73!important}
+body:not(:has(#stage)) :is(button.on,.bar.active,.step.chosen,.card.active,button[aria-pressed=true],#mt-tabs button[aria-pressed=true],#key button[aria-pressed=true],#timeline button.selected,#bars button.chosen){background:var(--selected)!important;color:#075952!important;box-shadow:inset 0 0 0 1.5px #159886}
+body:not(:has(#stage)) :is(.stat,.tipbox,.hint,.badge){background:#e8f8f5!important;color:#125852!important;border-color:#bde6de}
+body:not(:has(#stage)) :is(.stamp,#tip,#read,#valid){background:#ffffffef!important;color:var(--mc-fg)!important;box-shadow:var(--shadow);border-color:var(--mc-edge)}
+body:not(:has(#stage)) :is(p,.source,.smallnote,.key,.sub,.desc,.storynote,.gray,.muted,small,.foot,#meta,.step span,footer,.tools label,#desc,#reason,.crop-note,#legendHint,.stats,#liveStats>div,#clock,#notice,#liveMeta,#advice,#condition span,#month,.switch span){color:var(--mc-muted)!important}
+body:not(:has(#stage)) :is(.label,.step b,.number,.number span,.card b,.key b,.bar b,.range label,#measure,#maptitle,.stamp b,.stamp small,aside b,h1,h2,h3,.line,.compass,.brand,.brand span,nav a,#liveStats b,#bars b,#indices b,#days,.headline,.reading,.place){color:var(--mc-fg)!important;text-shadow:none}
+body:not(:has(#stage)) :is(.ey,#axis,.big,.textlink,.foot a,footer a,dialog a,.tipbox b,.lower a,.over,#meta b,.crop-date,.crop-note a,nav a.active){color:var(--mc-accent)!important}
+body nav a.active{border-color:#048879}
+body .brand svg{stroke:#008978!important}
+body:not(:has(#stage)) input::placeholder{color:#537084;opacity:1}
+body:not(:has(#stage)) :is(button,select,input,a):focus-visible{outline:3px solid #1176bc;outline-offset:2px}
+body:not(:has(#stage)) .rule{border-color:#395f77}
+body #drop{z-index:50}
+body select option{color:var(--mc-fg);background:white}
+body .ocean{background:radial-gradient(ellipse,#e6f7ff,#c9eafa)}
+body .track{background:#ebf3f8}
+body #graph svg text{fill:#425f77}
+body #graph polyline:last-of-type{stroke:#007870}
+body #graph .chartdot{fill:#007870}
+body #bars i{background:linear-gradient(#57b6ed,#3089d2)}
+body #bars .chosen i{background:linear-gradient(#20bea5,#047970)}
+body .wi{filter:drop-shadow(0 1px 2px #3585a554)}
+body .wi path[fill="#f1f7ff"]{fill:#cee7fb;stroke:#699ec2;stroke-width:1}
+body .wi path[stroke]{stroke:#237cc0}
+body :is(#notice,#lead,#liveMeta,#advice){text-shadow:none}
+body #info{background:white;color:var(--mc-fg)}
+body .map .legend{border-radius:12px}
+body #key [data-slot] i{box-shadow:inset 0 0 0 1px #16375030}
+body .crop-note{border-color:var(--mc-edge)}
+body .card svg{color:var(--c)}
 body:not(:has(#stage)) .tools{flex-wrap:wrap}
 body:not(:has(#stage)) .modes{flex-wrap:wrap;min-width:0}
 body:not(:has(#stage)) .tools select{min-width:0;max-width:100%}
 body:not(:has(#stage)) :is(.grid>*,.titlebar>*,.tools>*){min-width:0}
 @media(max-width:710px){.titlebar h1,main>.row h1{font-size:21px!important}body:not(:has(#stage)) .modes{width:100%}body:not(:has(#stage)) .modes select{flex:1 1 145px;font-size:12px}}
+body .card.active svg{color:#007268}
+body #geo svg,body .search svg{stroke:#286785}
+body .wi path[stroke="#ffdd87"]{stroke:#e08d0e}
+body .wi path[fill="#fff5d7"]{fill:#ffcf63;stroke:#c28318}
+body .wi circle{fill:#ffbf39}
+body .card b,body .over{letter-spacing:normal}
+body .switch span{font-size:12px}
+body #mt-tabs button[aria-pressed=true] small{color:#155a50!important}
+body #lead .reading{color:#163750}
+body #lead #condition{font-weight:600}
+body #info::backdrop{background:#19445f55}
+@media(max-width:600px){body #atlas a{font-size:12px}body .lower a{white-space:nowrap}}

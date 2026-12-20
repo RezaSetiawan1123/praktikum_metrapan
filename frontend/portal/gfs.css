@@ -184,3 +184,17 @@
 #map .geo-lbl span{color:white;background:#0b1d36bb;border-radius:5px;padding:1px 4px;text-shadow:0 1px 2px #04192f;letter-spacing:.5px}
 #map .geo-laut span{background:#0b1d3699}
 @media(max-width:640px){#map .geo-lbl span{font-size:10px;letter-spacing:0}}
+
+/* Light map controls, leaving the actual raster and legend swatches intact. */
+body #stage{--glass:#fffffff5;--edge:1px solid #c5d9e6}
+#stage #map{background:#d5ecfa}
+#stage .scrim{opacity:0}
+#stage #ui :is(.fresh-badge,.zoom,.search-box,.sisi-spine,.ui-bottom,.rw-brand,.sisi-body,.search-results),#map .reza-popup .leaflet-popup-content-wrapper{background:#fffffff5!important;color:var(--mc-fg)!important}
+#stage #ui :is(.fresh-badge,.zoom,.search-box,.sisi-spine,.ui-bottom,.rw-brand,.sisi-body,.search-results) :not(.legend-cell),#stage #ui #search-results .search-item,#stage #ui #search-results .search-empty,#stage #ui #search-input,#map .reza-popup .leaflet-popup-content-wrapper *{color:var(--mc-fg)!important;text-shadow:none!important}
+#stage #ui #search-input::placeholder{color:#4c6b81}
+#stage #ui .legend-head,#stage #ui .tl-btn,#stage #ui .zoom button:hover,#stage #ui #search-results .search-item:hover{background:#e1f1fb!important}
+#stage #ui .rel .sisi .sisi-spine[aria-expanded=true],#stage #ui .sisi-body .panel.layers .layer-btn.active:not(.layer-btn--half),#stage #ui #play-btn{background:var(--selected)!important;box-shadow:inset 0 0 0 1px #159886!important}
+#stage #ui #data-fresh[data-segar=tidak] .fresh-src{color:#974700!important}
+#stage #ui .sisi-body option{background:white;color:var(--mc-fg)}
+#stage #ui .sisi-body .select-wrap{background:#eaf4fa}
+#stage #ui .timeline input[type=range]{background:#a5c9dc;accent-color:#007a70}

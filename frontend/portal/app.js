@@ -18,7 +18,7 @@ function change(i){
  m=(6+m+i)%6;let ci=climate.indexOf(season[m]);climateIndex=ci>=0?ci:Math.min(5,Math.max(0,m));let a=A[id][4];$('bars').innerHTML=a.map((v,j)=>'<button onclick="change('+(j-m)+')" class="'+(j===m?'chosen':'')+'"><b>'+fmt(v/10,0)+'</b><i style="height:'+Math.max(2,v*74/Math.max(...a))+'px"></i>'+M[+season[j].slice(-2)-1]+'</button>').join('')
  $('month').textContent=monthName(climate[climateIndex])+(ci<0?' · Periode CFSv2 berbeda':' · Prakiraan bulanan')
  $('indices').innerHTML=['Niño 3.4','IOD · DMI','Monsun Australia','Laut Indonesia'].map((n,j)=>{
- let k=[0,1,2,4][j],vs=D.idx.map(r=>r[k]),lo=Math.min(...vs),hi=Math.max(...vs),y=v=>28-24*(v-lo)/(hi-lo||1),col=['#ff996b','#ae9bff','#61c9ff','#50debe'][j]
+ let k=[0,1,2,4][j],vs=D.idx.map(r=>r[k]),lo=Math.min(...vs),hi=Math.max(...vs),y=v=>28-24*(v-lo)/(hi-lo||1),col=['#c85020','#7543cb','#136fac','#078576'][j]
  return '<button onclick="openIndex('+k+')">'+n+'<b>'+signed(vs[climateIndex])+' <small>'+(j===2?'m/s':'°C')+'</small></b><svg viewBox="0 0 110 34" preserveAspectRatio="none"><polyline points="'+vs.map((v,i)=>(5+i*20)+','+y(v)).join(' ')+'" stroke="'+col+'" stroke-width="2" fill="none"/><circle cx="'+(5+climateIndex*20)+'" cy="'+y(vs[climateIndex])+'" r="3.5" fill="'+col+'"/></svg></button>'
  }).join('')
 }
