@@ -21,3 +21,29 @@
 .crop-note a{color:var(--mc-accent)}
 .planting #key{grid-template-columns:repeat(auto-fit,minmax(min(75px,100%),1fr))}
 @media(max-width:620px){#mt-tabs small{font-size:10px}#mt-tabs button{font-size:12px;padding:7px 2px}#plant-rule{gap:10px}.planting #key{grid-template-columns:repeat(3,1fr)}}
+.planting #key{display:block}
+.when-grid{display:grid;grid-template-columns:minmax(78px,1fr) repeat(3,minmax(0,1.4fr));align-items:stretch;gap:5px}
+.when-grid strong{font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;font-weight:600}
+.when-grid strong:nth-child(-n+4){padding-bottom:4px}
+.when-grid strong:nth-child(n+2):nth-child(-n+4){text-align:center}
+.when-grid strong small{font-size:11px;font-weight:400}
+#key [data-slot],.mt-summary button{border:1px solid #ffffff25;background:#112d46;color:white;border-radius:9px;padding:8px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-variant-numeric:tabular-nums;min-width:0}
+#key [data-slot]:disabled{cursor:default;color:#bbcfdf;opacity:1}
+#key [data-slot] i{display:block;flex:none;height:17px;width:22px;border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff3b;margin-right:4px}
+#key [aria-pressed=true],.mt-summary [aria-pressed=true]{background:#146762;border-color:#93f3df}
+.when-other{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#legendHint{font-size:12px;min-height:18px}
+.mt-summary{display:grid;gap:5px;margin:12px 0 18px}
+.mt-summary button{justify-content:flex-start;gap:12px;text-align:left;padding:10px}
+.mt-summary b{white-space:nowrap;min-width:45px}
+.planting .crop-date{font-size:clamp(18px,1.4vw,22px)}
+@media(max-width:660px){
+ .when-grid{grid-template-columns:1fr repeat(3,1fr);gap:4px}
+ .when-grid strong{font-size:11px}
+ #key .when-grid small{font-size:10px}
+ #key [data-slot]{padding:7px 3px;gap:2px;font-size:12px}
+ #key .when-grid button span{display:none}
+ #key [data-slot] i{width:14px;height:14px}
+ #key .when-other button{padding:8px}
+ .mt-summary button{font-size:12px;gap:5px}
+}
