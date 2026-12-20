@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Reza Weather &amp; Climate</title>
+  <title>Langit Nusantara</title>
   <meta name="description" content="Peta cuaca interaktif Indonesia: angin, hujan, suhu, kelembapan, awan, dan tekanan dari model GFS." />
   <link rel="icon" type="image/svg+xml" href="portal/brand.svg">
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Reza Weather &amp; Climate" />
-  <meta property="og:title" content="Reza Weather &amp; Climate" />
+  <meta property="og:site_name" content="Langit Nusantara" />
+  <meta property="og:title" content="Langit Nusantara" />
   <meta property="og:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia." />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="875" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Reza Weather &amp; Climate" />
+  <meta name="twitter:title" content="Langit Nusantara" />
   <meta name="twitter:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia." />
   <link rel="stylesheet" href="portal/vendor/leaflet.css" />
   <link rel="stylesheet" href="portal/vendor/leaflet-velocity.css" />
@@ -38,7 +38,7 @@
 
         <!-- ============ STATUS DATA ============ -->
         <div class="status">
-          <a class="rw-brand" href="./#beranda"><img src="portal/brand.svg" width="30" height="30" alt="">Reza Weather &amp; Climate</a>
+          <a class="rw-brand" href="./#beranda"><img src="portal/brand.svg" width="30" height="30" alt="">Langit Nusantara</a>
           <div id="data-fresh" class="fresh-badge" title="Waktu inisiasi model GFS terakhir">
             <span class="material-symbols-outlined fresh-ico">error</span>
             <span class="mono" id="fresh-text"></span>
@@ -57,7 +57,7 @@
         <!-- ============ REL KIRI: PARAMETER & MODEL ============ -->
         <div class="rel rel--kiri">
           <aside class="sisi sisi--kiri" id="sisi-param">
-            <button type="button" class="sisi-spine" id="spine-param"
+            <button type="button" class="sisi-spine" id="spine-param" aria-label="Parameter cuaca" title="Parameter cuaca"
                     aria-controls="sisi-param" aria-expanded="false">
               <span class="material-symbols-outlined sisi-ico">tune</span>
               <span class="sisi-lbl">Parameter</span>
@@ -108,7 +108,7 @@
           </aside>
 
           <aside class="sisi sisi--kiri" id="sisi-model">
-            <button type="button" class="sisi-spine" id="spine-model"
+            <button type="button" class="sisi-spine" id="spine-model" aria-label="Model" title="Model"
                     aria-controls="sisi-model" aria-expanded="false">
               <span class="material-symbols-outlined sisi-ico">layers</span>
               <span class="sisi-lbl">Model</span>

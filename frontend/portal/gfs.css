@@ -123,3 +123,20 @@
 #stage #ui #param-toggle{display:none!important}
 #stage #ui .sisi-body .layer-btn.active:not(.layer-btn--half){background:#ffffff40!important}
 #stage #ui .sisi-body .layer-btn.layer-btn--half{background:transparent!important}
+
+#map .area-label{background:#102e49e8;border:1px solid #ffffff45;color:white;box-shadow:none;border-radius:10px;font:600 12px "Segoe UI",sans-serif;padding:5px 10px}
+#map .area-label:before{display:none}
+@media(max-width:640px){
+ #stage #ui .sisi-spine{min-height:78px}
+ #stage #ui .sisi-body{max-height:calc(100dvh - 275px)}
+}
+@media(max-width:640px) and (min-height:420px) and (max-height:535px){
+ #stage #ui .sisi-spine{height:86px;writing-mode:vertical-rl}
+ #stage #ui .sisi-lbl{display:inline;font-size:11px}
+ #stage #ui .sisi-body{max-height:calc(100dvh - 242px)}
+}
+@media(min-width:641px) and (max-height:535px){
+ #stage #ui .sisi-spine{min-width:40px}
+ #stage #ui .sisi-body{max-height:calc(100dvh - 230px)}
+}
+#stage #ui .sisi-spine:focus-visible{outline:2px solid #fff}

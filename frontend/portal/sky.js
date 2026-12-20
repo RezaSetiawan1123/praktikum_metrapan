@@ -10,7 +10,7 @@ function setArea(i,coords=null){
  id=i;outside=coords;locReq++;zoneOffset=zoneFor(A[id][1]);zoneName=['WIB','WITA','WIT'][zoneOffset-7];tz=['Asia/Jakarta','Asia/Makassar','Asia/Jayapura'][zoneOffset-7]
  if(outside){tz=Intl.DateTimeFormat().resolvedOptions().timeZone;zoneOffset=-new Date().getTimezoneOffset()/60;zoneName=tz}
  $('town').textContent=full?'Peta cuaca Indonesia':placeName();$('notice').textContent=outside?'Peta dan grafik musiman tetap menampilkan Indonesia.':''
- clock();update();model=null;preview=0;fetchWeather()
+ clock();update();syncAtlas();model=null;preview=0;fetchWeather()
 }
 function locate(){
  if(!navigator.geolocation){$('notice').textContent='GPS tidak tersedia. Pilih kota lewat pencarian.';return}

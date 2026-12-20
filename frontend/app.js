@@ -2575,6 +2575,7 @@ async function loadPlaces() {
   if (places) return places;
   if (!placesLoading) placesLoading = fetch(ADMIN_BASE + "id_places.json")
     .then((r) => r.json())
+    .catch(()=>fetch('portal/places.json').then(r=>r.json()))
     .then((a) => {
       // b = nama tanpa prefix (utk cari "sleman"), f = nama penuh (lowercase).
       // tier 0=ibukota provinsi, 1=kota, 2=kabupaten → menentukan mulai zoom berapa
@@ -3692,6 +3693,7 @@ async function init() {
 
     // Pencarian kota/kabupaten
     const sbox = $("search-box"), sin = $("search-input");
+    sin?.addEventListener("focus",()=>loadPlaces().then(()=>renderSearch(sin.value)).catch(()=>{}));
     $("search-btn")?.addEventListener("click", () => {
       if (sbox.classList.toggle("open")) { loadPlaces(); sin.focus(); }
     });

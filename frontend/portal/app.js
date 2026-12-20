@@ -1,6 +1,6 @@
 const run=new Date(D.run||'2026-12-20T00:00:00Z'), validDate=t=>new Date(run.getTime()+3600000*(zoneOffset+t))
 const season=D.season||['202701','202702','202703','202704','202705','202706'],climate=D.climate||season
-let catalogOK=false,climateIndex=0
+let catalogOK=null,climateIndex=0
 const $=s=>document.getElementById(s), A=D.areas,M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],fmt=(v,n=1)=>v.toFixed(n).replace('.',','),signed=v=>(v>0?'+':'')+fmt(v,2),time=t=>validDate(t).toISOString().slice(11,16).replace(':','.'),day=t=>validDate(t).toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),data=D.gfs.map(([t,...vs])=>[t,...vs.map(s=>new Int16Array(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer))])
 let id=A.findIndex(a=>/Bandar Lampung/i.test(a[0])),m=0,t=0,index=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,full=false
 t=data.reduce((best,row,i)=>Math.abs(+run+row[0]*3600000-Date.now())<Math.abs(+run+data[best][0]*3600000-Date.now())?i:best,0)
@@ -29,11 +29,29 @@ $('period').textContent=monthName(season[0])+' – '+monthName(season.at(-1))
 $('runDate').textContent=run.toISOString().slice(0,13).replace('T',' ')+' UTC'
 $('infoRain').textContent=D.rate?'laju hujan saat prakiraan':'akumulasi hujan tiga jam'
 $('rainUnit').textContent=D.rate?'Laju hujan':'Hujan 3 jam'
+function syncAtlas(){
+ const frame=$('gfsMap')
+ if(!catalogOK)return
+ const zone=['WIB','WITA','WIT'].includes(zoneName)?zoneName:'WIB'
+ if(frame.dataset.zone!==zone){
+  frame.dataset.zone=zone
+  frame.src='cuaca.html?zona='+zone+(window.oldHash||'')
+  window.oldHash=''
+ }
+ frame.contentWindow?.dispatchEvent(new Event('areaChanged'))
+}
+window.selectedArea=()=>outside?null:A[id].slice(0,4)
 function route(){
  let [tab,k]=location.hash.slice(1).split('/');tab=tab||'beranda';full=tab==='cuaca'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab))
- let original=full&&catalogOK,child=original||['musiman','iklim'].includes(tab);document.body.className=child?'inside':full?'weather':''
- $('frame').hidden=!child;$('frame').src=original?'cuaca.html?zona='+zoneName+(window.oldHash||''):child?'portal/'+tab+'.html?m='+(tab==='iklim'?climateIndex:m)+'&id='+id+'&k='+(+k||0):'about:blank'
+ const child=['musiman','iklim'].includes(tab)
+ document.body.className=child?'inside':full?(catalogOK===false?'weather':'inside atlas-full'):''
+ $('atlas').hidden=catalogOK===false
+ document.querySelector('.map').hidden=catalogOK!==false
+ $('frame').hidden=!child
+ if(child)$('frame').src='portal/'+tab+'.html?m='+(tab==='iklim'?climateIndex:m)+'&id='+id+'&k='+(+k||0)
+ else $('frame').removeAttribute('src')
+ if(!child)syncAtlas()
  $('location').classList.toggle('fold',full);document.querySelector('.expand').href=full?'#beranda':'#cuaca';document.querySelector('.expand').textContent=full?'Kembali ↙':'Buka peta ⤢'
  $('town').textContent=full?'Peta cuaca Indonesia':placeName();window.scrollTo(0,0);reset()
 }
@@ -94,8 +112,12 @@ f.onpointerup=e=>{let d=drag;drag=null;if(!d||Math.hypot(e.offsetX-d[0],e.offset
  let j=at(x,y),a=$('param').selectedIndex,txt=fmt(x,2)+'°, '+fmt(y,2)+'° · '+fmt(a?val([0,5,1,2][a],j):speed(j))+' '+styles[a][2],r=$('read');r.hidden=!r.hidden&&r.textContent===txt;r.textContent=txt}
 if(/^#(?:l|t|model)=/.test(location.hash)){window.oldHash=location.hash;history.replaceState(null,'','#cuaca')}
 onhashchange=route
-if(location.protocol!=='file:')fetch('data/output/gfs/catalog.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cat=>{
- catalogOK=!!cat?.layers&&Object.values(cat.layers).some(l=>l.frames?.length)
- if(catalogOK&&full)route()
-}).catch(()=>{})
-
+async function checkCatalog(){
+ try {
+  const res=await fetch('data/output/gfs/catalog.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+  const cat=res.ok?await res.json():null
+  catalogOK=!!cat?.layers&&Object.values(cat.layers).some(l=>l.frames?.length)
+ }catch{catalogOK=false}
+ route()
+}
+checkCatalog()

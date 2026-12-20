@@ -11,3 +11,15 @@ header{background:#152b460f;backdrop-filter:blur(16px);border-color:#fff2;text-s
 body{background:var(--skyTint,#506d88);--glass:rgba(23,48,76,.53)}#atmos{filter:brightness(.9)}header{background:#122d473b}.inside header{background:var(--skyTint)}.inside{background:var(--skyTint)}.reading{text-shadow:0 2px 15px #0f294e66}#liveMeta,#clock,#advice{color:white}#geo,#q{background:#18385760}.place{max-width:40%}.place h1{overflow-wrap:anywhere}.weather .place{max-width:unset}#timeline small,.dayrow small{color:#d3f5ff}.weather #location.fold{display:none}#lead .brief{gap:15px}
 @media(max-width:1160px){.place{max-width:none}.reading{margin-top:24px}}
 @media(max-width:800px){.weather .top>div:first-child{display:none}.searchbox{width:100%}.search{flex:1;min-width:0}.search input{min-width:0}.weather .hero .map{height:calc(100dvh - 155px)}}
+
+#atlas:not([hidden]){display:flex;flex-direction:column;min-height:510px;padding:0;overflow:hidden}
+#atlas .line{justify-content:space-between;padding:14px 18px;gap:8px}
+#atlas h3{margin:0;font-size:16px}
+#atlas a{padding:6px 12px;border:1px solid #fff4;background:#ffffff12;border-radius:20px;font-size:13px}
+#gfsMap{display:block;flex:1;min-height:0;width:100%;border:0}
+body.atlas-full main,body.atlas-full main>.hero{display:contents}
+body.atlas-full main>:not(.hero),body.atlas-full .hero>:not(#atlas),body.atlas-full #atlas .line{display:none!important}
+body.atlas-full #atlas:not([hidden]){flex:1;min-height:0;border-radius:0;border:0;backdrop-filter:none}
+body .map[hidden]{display:none!important}
+@media(max-width:1080px){body:not(.inside) .hero{grid-template-columns:1fr}#atlas:not([hidden]){min-height:570px}}
+@media(max-width:600px){#atlas .line{padding:12px}#atlas h3{font-size:14px}#atlas a{font-size:12px}header .brand{font-size:18px}}
