@@ -284,10 +284,8 @@ const ANOM_TIMURAN = [
 
 const LEGENDS = {
     wind_surface: {
-    head: "KNOTS",
-    cells: [["5", "#2b83ba", 1], ["10", "#5aa8cf", 0], ["15", "#abdda4", 0], ["20", "#66bd63", 0],
-            ["25", "#d9ef8b", 0], ["34", "#fee08b", 0], ["48", "#fdae61", 0], ["64", "#f46d43", 1],
-            ["80", "#d73027", 1], ["100+", "#a50026", 1]],
+    head: "kt",
+    cells: [["5", "#ddd6ff", 0], ["10", "#c7bcfa", 0], ["15", "#b0a1f5", 0], ["20", "#9686e9", 0], ["25", "#8064d0", 1], ["34", "#6746b6", 1], ["48", "#543495", 1], ["64", "#47277a", 1], ["80", "#351d61", 1], ["100", "#2a164c", 1], ["120+", "#160d2f", 1]],
   },
   rain_surface: {
     head: "mm",
@@ -588,6 +586,13 @@ function setupModelSelect() {
     sel.appendChild(o);
   }
   sel.value = MODEL_ID;
+  if (hidup.length === 1 && sel.options.length === 1) {
+    sel.hidden = true;
+    const label=document.createElement("div");
+    label.className="only-model";
+    label.textContent=sel.selectedOptions[0]?.textContent || MODEL_ID;
+    sel.parentElement.replaceChildren(sel,label);
+  }
   /* Dropdown TETAP TAMPIL walau isinya satu baris. Di app aslinya dia
      disembunyikan supaya tidak ada pemilih tanpa pilihan, tapi di template ini
      panel Model memang bagian yang harus terlihat. */
@@ -1164,7 +1169,7 @@ function applyTheme() {
 
 // Warna partikel angin sesuai tema: gelap di latar terang, putih di latar gelap.
 function particleColor() {
-  return LAYER_THEME[activeLayer] === "light" ? "#2b3550" : "#ffffff";
+  return "#ffeb52";
 }
 
 const $ = (id) => document.getElementById(id);
@@ -1434,7 +1439,7 @@ function pasangAngin(data) {
       },
       data,
       minVelocity: 0, maxVelocity: 25, velocityScale: 0.012,
-      particleAge: 90, particleMultiplier: 1 / 260, lineWidth: 1.1,
+      particleAge: 90, particleMultiplier: 1 / 310, lineWidth: 1.55,
       colorScale: [particleColor()], frameRate: 24,
     });
     velocityLayer.addTo(map);
@@ -2601,7 +2606,7 @@ function renderSearch(q) {
   }
   const res = pre.concat(sub).slice(0, 12);
   box.innerHTML = res.length
-    ? res.map((p) => `<div class="search-item" data-lat="${p.lat}" data-lon="${p.lon}">${p.n}</div>`).join("")
+    ? res.map((p) => `<button type="button" class="search-item" data-lat="${p.lat}" data-lon="${p.lon}">${escHtml(p.n)}</button>`).join("")
     : '<div class="search-empty">Tak ada hasil</div>';
 }
 let searchPin = null;
@@ -2614,6 +2619,7 @@ function formatKoordinat(lat, lon) {
 
 function hapusPinPencarian() {
   if (searchPin) {
+    $("search-input").value="";
     map.removeLayer(searchPin);
     searchPin = null;
   }
@@ -2621,6 +2627,8 @@ function hapusPinPencarian() {
 
 function pickPlace(lat, lon, name) {
   hapusPinPencarian();
+  $("search-input").value=name;
+  $("search-results").replaceChildren();
   map.setView([lat, lon], 8, { animate: true });
   $("search-box")?.classList.remove("open");
 
@@ -2640,11 +2648,12 @@ function pickPlace(lat, lon, name) {
       `<button type="button" class="reza-pop-clear" id="clear-pin-btn">Hapus pin</button>` +
     `</div>`,
     { className: "reza-popup", closeButton: false }
-  ).openPopup();
+  );
 
   searchPin.on("popupopen", () => {
     $("clear-pin-btn")?.addEventListener("click", hapusPinPencarian, { once: true });
   });
+  searchPin.openPopup();
 }
 
 // ================= LABEL & IKON KONDISI PER KOTA =================
@@ -3693,22 +3702,32 @@ async function init() {
 
     // Pencarian kota/kabupaten
     const sbox = $("search-box"), sin = $("search-input");
-    sin?.addEventListener("focus",()=>loadPlaces().then(()=>renderSearch(sin.value)).catch(()=>{}));
-    $("search-btn")?.addEventListener("click", () => {
-      if (sbox.classList.toggle("open")) { loadPlaces(); sin.focus(); }
-    });
-    sin?.addEventListener("input", (e) => renderSearch(e.target.value));
-    sin?.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") sbox.classList.remove("open");
-      if (e.key === "Enter") {
-        const f = $("search-results").querySelector(".search-item");
-        if (f) pickPlace(parseFloat(f.dataset.lat), parseFloat(f.dataset.lon), f.textContent);
+    const results = $("search-results");
+    function closeResults(){results.replaceChildren();sbox.classList.remove("open")}
+    async function search(){
+      try {await loadPlaces();if(document.activeElement===sin)renderSearch(sin.value)}
+      catch {placesLoading=null;results.textContent="Pencarian gagal. Coba lagi."}
+    }
+    sin.addEventListener("focus", search);
+    sin.addEventListener("input", search);
+    $("search-btn")?.addEventListener("click",()=>sin.focus());
+    sbox.addEventListener("keydown", e=>{
+      const items=Array.from(results.querySelectorAll(".search-item"));
+      const i=items.indexOf(document.activeElement);
+      if(e.key==="Escape"){closeResults();sin.blur();return}
+      if(!items.length)return;
+      if(e.key==="Enter"&&i<0){e.preventDefault();items[0].click()}
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+        e.preventDefault();e.stopPropagation();
+        items[i<0?(e.key==="ArrowUp"?items.length-1:0):(i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length].focus()
       }
     });
-    $("search-results")?.addEventListener("click", (e) => {
-      const it = e.target.closest(".search-item");
-      if (it) pickPlace(parseFloat(it.dataset.lat), parseFloat(it.dataset.lon), it.textContent);
+    results.addEventListener("click",e=>{
+      const it=e.target.closest(".search-item");
+      if(it)pickPlace(+it.dataset.lat,+it.dataset.lon,it.textContent)
     });
+    document.addEventListener("pointerdown",e=>{if(!sbox.contains(e.target))closeResults()},true);
+    sbox.addEventListener("focusout",e=>{if(e.relatedTarget&&!sbox.contains(e.relatedTarget))closeResults()});
     current = nearestNowIndex();       // mulai di frame terdekat "sekarang"
     await showFrame(current);
     restoreFromHash();                 // pulihkan layer/waktu/titik dari link dibagikan

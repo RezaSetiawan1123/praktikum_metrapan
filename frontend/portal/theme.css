@@ -1,0 +1,25 @@
+:root{--skyTint:#42617e;--mc-panel:color-mix(in srgb,var(--skyTint) 38%,#0b243c);--mc-field:#112d46;--mc-fg:#f7fbff;--mc-edge:#ffffff38;--mc-accent:#93f3df;--mc-muted:#d2e4f4}
+body{font-family:"Segoe UI",Arial,sans-serif;color:var(--mc-fg)}
+body:not(:has(#atmos)):not(:has(#stage)){background:linear-gradient(165deg,var(--skyTint),#10283e 85%) fixed}
+body:has(#atmos){--glass:color-mix(in srgb,var(--mc-panel) 85%,transparent)}
+body:has(#atmos) header{background:color-mix(in srgb,var(--skyTint) 72%,#10283e)!important}
+body:not(:has(#stage)) :is(article,aside,.brief,dialog,.card,.step,nav#months,.switch,.more,#pick,#drop,.panel:not(.map),#results){background:var(--mc-panel);border-color:var(--mc-edge);color:var(--mc-fg)}
+body:not(:has(#stage)) :is(article,aside,.brief,.card,dialog,.panel:not(.map)){border-radius:19px}
+body:not(:has(#stage)) :is(.tools,nav#months,.switch,.legend,#legend,.more,.filters,#pick,.range,.rainstrip,footer){border-color:var(--mc-edge);color:var(--mc-fg)}
+body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip){background:var(--mc-panel)}
+body:not(:has(#stage)) :is(select,input:not([type=checkbox],[type=range]),.tools select,#pick select,.more select,.tools button,header button,.reset,.zoom button,.ctl button,#parts button,nav#months button,.switch button,.rainstrip button,.step,#drop button,#results button,.mini,.close,.bar,#geo,#q){background:var(--mc-field)!important;color:var(--mc-fg)!important;border-color:var(--mc-edge);border-radius:10px}
+body:not(:has(#stage)) :is(nav#months button.on,.switch button.on,#parts button.on,.bar.active,.step.chosen,.card.active,.rainstrip button[aria-pressed=true],#drop button:hover,#results button:hover,button:not(:disabled):hover){background:#146762!important;color:#fff!important;box-shadow:inset 0 0 0 1px #8dede2}
+body:not(:has(#stage)) :is(.stat,.tipbox,.hint,.badge,.stamp,#tip,#read){background:#122d45!important;color:white!important;border-color:var(--mc-edge)}
+body:not(:has(#stage)) :is(.intro,.source,.smallnote,.key,.sub,.desc,.storynote,.gray,.muted,small,.foot,#meta,.step span,footer,.brief p,.hint p,.stat p,.card small,.tools label,.stat b,#desc,#reason){color:var(--mc-muted)!important}
+body:not(:has(#stage)) :is(.label,.step b,.number,.number span,.card b,.key b,.bar b,.range label,#measure,#maptitle,.stamp b,.stamp small,aside h2,aside h3,dialog p){color:var(--mc-fg)!important}
+body:not(:has(#stage)) :is(.ey,#axis,.big,.textlink,.foot a,footer a,dialog a){color:var(--mc-accent)!important}
+body:not(:has(#stage)) input::placeholder{color:#cfe2f3;opacity:1}
+body:not(:has(#stage)) :is(button,select,input,a):focus-visible{outline:2px solid #b7fff5;outline-offset:2px}
+body:not(:has(#stage)) .rule{border-color:#daefff}
+body:not(:has(#stage)) #drop{z-index:50}
+body:not(:has(#stage)) select option{color:white;background:#112d46}
+body:not(:has(#stage)) .tools{flex-wrap:wrap}
+body:not(:has(#stage)) .modes{flex-wrap:wrap;min-width:0}
+body:not(:has(#stage)) .tools select{min-width:0;max-width:100%}
+body:not(:has(#stage)) :is(.grid>*,.titlebar>*,.tools>*){min-width:0}
+@media(max-width:710px){.titlebar h1,main>.row h1{font-size:21px!important}body:not(:has(#stage)) .modes{width:100%}body:not(:has(#stage)) .modes select{flex:1 1 145px;font-size:12px}}

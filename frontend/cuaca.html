@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Langit Nusantara</title>
+  <title>MeteoClima</title>
   <meta name="description" content="Peta cuaca interaktif Indonesia: angin, hujan, suhu, kelembapan, awan, dan tekanan dari model GFS." />
   <link rel="icon" type="image/svg+xml" href="portal/brand.svg">
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Langit Nusantara" />
-  <meta property="og:title" content="Langit Nusantara" />
+  <meta property="og:site_name" content="MeteoClima" />
+  <meta property="og:title" content="MeteoClima" />
   <meta property="og:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia." />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="875" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Langit Nusantara" />
+  <meta name="twitter:title" content="MeteoClima" />
   <meta name="twitter:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia." />
   <link rel="stylesheet" href="portal/vendor/leaflet.css" />
   <link rel="stylesheet" href="portal/vendor/leaflet-velocity.css" />
@@ -23,7 +23,7 @@
   
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="portal/gfs.css">
+<link rel="stylesheet" href="portal/theme.css"><link rel="stylesheet" href="portal/gfs.css">
 </head>
 <body>
   <div id="stage">
@@ -38,7 +38,7 @@
 
         <!-- ============ STATUS DATA ============ -->
         <div class="status">
-          <a class="rw-brand" href="./#beranda"><img src="portal/brand.svg" width="30" height="30" alt="">Langit Nusantara</a>
+          <a class="rw-brand" href="./#beranda"><img src="portal/brand.svg" width="30" height="30" alt="">MeteoClima</a>
           <div id="data-fresh" class="fresh-badge" title="Waktu inisiasi model GFS terakhir">
             <span class="material-symbols-outlined fresh-ico">error</span>
             <span class="mono" id="fresh-text"></span>
@@ -119,7 +119,7 @@
                   <div class="field">
                     <div class="label-caps">MODEL</div>
                     <div class="select-wrap">
-                      <select id="model-select"></select>
+                      <select id="model-select" aria-label="Model prakiraan"></select>
                       <span class="material-symbols-outlined">arrow_drop_down</span>
                     </div>
                   </div>
@@ -135,7 +135,7 @@
             <div class="search-wrap">
               <button id="search-btn" class="icon-btn" aria-label="Cari kota / kabupaten" data-tip="Cari"><span class="material-symbols-outlined">search</span></button>
               <div id="search-box" class="search-box">
-                <input id="search-input" type="text" placeholder="Cari kota atau kabupaten (tekan /)" autocomplete="off" />
+                <input id="search-input" aria-label="Cari kota atau kabupaten" aria-controls="search-results" type="text" placeholder="Cari kota atau kabupaten (tekan /)" autocomplete="off" />
                 <div id="search-results" class="search-results"></div>
               </div>
             </div>

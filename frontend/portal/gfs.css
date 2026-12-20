@@ -140,3 +140,47 @@
  #stage #ui .sisi-body{max-height:calc(100dvh - 230px)}
 }
 #stage #ui .sisi-spine:focus-visible{outline:2px solid #fff}
+:root{--sky:var(--skyTint);--glass:var(--mc-panel)}
+#map canvas.velocity-overlay{filter:drop-shadow(0 1px 0 #061327) drop-shadow(0 -1px 0 #061327)}
+#stage #ui .alat{z-index:1020}
+#stage #ui .alat-baris{position:relative;z-index:5}
+#stage #ui .zoom-baris{position:relative;z-index:1}
+#stage #ui .alat:has(#search-results:not(:empty)) .zoom-baris{visibility:hidden}
+#stage #ui .alat .search-box{position:relative;overflow:visible;background:var(--mc-panel)!important}
+#stage #ui #search-results{position:absolute;inset:calc(100% + 6px) 0 auto auto;z-index:50;background:var(--mc-field)!important;max-height:min(310px,48dvh);width:max(100%,min(285px,90vw));padding:5px;overflow:auto;pointer-events:auto;scrollbar-color:#8fb7cc transparent;scrollbar-width:thin}
+#stage #ui #search-results:empty{display:none!important}
+#stage #ui #search-results :is(.search-item,.search-empty){display:block;width:100%;font:500 14px/1.4 "Segoe UI",Arial,sans-serif!important;color:white!important;text-align:left;padding:11px 13px;cursor:pointer;border:0;border-radius:9px;background:none;opacity:1}
+#stage #ui #search-results .search-item:is(:hover,:focus-visible){background:#146762;outline:1px solid #94e4db}
+#stage #ui .rel.rel--kiri{position:absolute;inset:108px auto auto 12px;display:flex;flex-direction:column;gap:7px;width:44px;z-index:1000;overflow:visible}
+#stage #ui .rel.rel--kiri .sisi:is(#sisi-param,#sisi-model){position:static!important;display:block;width:44px;height:44px;visibility:visible!important}
+#stage #ui .rel .sisi .sisi-spine{position:static;display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:0;writing-mode:horizontal-tb;padding:0;border-radius:13px!important;color:white;background:var(--mc-panel)!important}
+#stage #ui .rel .sisi .sisi-lbl{display:none}
+#stage #ui .rel .sisi .sisi-spine[aria-expanded=true]{background:#146762!important;border-color:#93f3df!important}
+#stage #ui .rel .sisi.terbuka .sisi-body{position:absolute;inset:0 auto auto 52px;width:min(264px,calc(100vw - 85px))!important;max-height:max(116px,calc(100dvh - 295px));overflow:auto;scrollbar-width:thin;scrollbar-color:#90b4ca transparent;border-radius:16px!important;padding:10px;background:var(--mc-panel)!important;box-sizing:border-box}
+#stage #ui .rel .sisi .sisi-body .col{display:block;width:100%}
+#stage #ui .sisi-body .panel.layers{padding:0;gap:2px}
+#stage #ui .sisi-body .panel.layers .layer-btn{height:auto;min-height:39px;padding:9px 11px;gap:10px;justify-content:flex-start}
+#stage #ui .sisi-body .panel.layers .layer-btn.active:not(.layer-btn--half){background:#146762!important;box-shadow:inset 0 0 0 1px #93f3df!important}
+#stage #ui .sisi-body .layer-btn.disabled{opacity:.67;cursor:default}
+#stage #ui .sisi-body .panel.selects{padding:0}
+#stage #ui #sisi-model .label-caps{display:none}
+#stage #ui #model-select{width:100%;padding:10px 28px 10px 10px;font-size:13px;background:var(--mc-field)!important}
+#stage #ui .drawer-title{display:flex;align-items:center;justify-content:space-between;padding:0 3px 8px 9px;font-size:15px;font-weight:600}
+#stage #ui .drawer-title button{background:transparent;color:white;border:0;font-size:21px;cursor:pointer;width:30px;height:30px}
+#stage #ui .sisi-body .select-wrap{width:100%}
+#stage #ui .legend-cell{letter-spacing:0;min-width:23px;font-variant-numeric:tabular-nums}
+#stage #ui .legend-cell.dark{color:white!important}
+#stage #ui .legend-cell:not(.dark){color:#081428!important}
+#stage #ui .legend-head{background:#102b42}
+#stage #ui .only-model{font-size:14px;color:white;padding:12px 9px}
+#stage #ui #model-select[hidden],#stage #ui .select-wrap:has(.only-model):after{display:none!important}
+@media(max-width:680px){
+ #stage #ui .rel.rel--kiri{left:7px;top:97px}
+ #stage #ui .rel .sisi.terbuka .sisi-body{max-height:max(110px,calc(100dvh - 265px))}
+ #stage #ui:has(.sisi.terbuka) .zoom-baris{visibility:hidden}
+ #stage #ui .legend-cell{min-width:20px}
+}
+@media(max-height:535px){#stage #ui .rel .sisi.terbuka .sisi-body{max-height:max(112px,calc(100dvh - 235px))}}
+#map .geo-lbl span{color:white;background:#0b1d36bb;border-radius:5px;padding:1px 4px;text-shadow:0 1px 2px #04192f;letter-spacing:.5px}
+#map .geo-laut span{background:#0b1d3699}
+@media(max-width:640px){#map .geo-lbl span{font-size:10px;letter-spacing:0}}

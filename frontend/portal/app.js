@@ -64,7 +64,7 @@ const X=x=>W/2+(x-cx)*S,Y=y=>H/2+(cy-y)*S,land=new Path2D,field=document.createE
 field.width=321;field.height=181
 for(let ring of D.land){if(!ring.some(([x,y])=>x>=80&&x<=160&&Math.abs(y)<26))continue;ring.forEach(([x,y],i)=>i?land.lineTo(x,-y):land.moveTo(x,-y));land.closePath()}
 const styles=[
- [0,15,'m/s',['#142843','#174c78','#166d99','#148c95','#1aa88b','#94ce79','#e7c367']],
+ [0,15,'m/s',['#f0eaff','#c7bcfa','#9686e9','#6746b6','#47277a','#2a164c','#160d2f']],
  [0,15,D.rate?'mm/jam':'mm/3 jam',['#122e4a','#1d62ad','#32a5d9','#2cb094','#9dcc4d','#ffa533','#e24465']],
  [18,36,'°C',['#315fbc','#2c9ccb','#3cbfa0','#c0c85f','#eaa84a','#e65b42','#b11c46']],
  [40,100,'%',['#624333','#996340','#928460','#438e91','#278caa','#236ab8','#5d55c1']]]
@@ -101,7 +101,7 @@ function animate(ts){
  g.beginPath();particles.forEach((p,j)=>{let [x,y,l]=p,o=cx+(x-W/2)/S,a=cy-(y-H/2)/S
  if(l>75||x<0||x>W||y<0||y>H||o<80||o>160||a>20||a< -25){particles[j]=spawn();return}
  let i=at(o,a);g.moveTo(x,y);g.lineTo(p[0]+=dt*.26*val(3,i),p[1]-=dt*.26*val(4,i));p[2]+=dt})
- g.strokeStyle='#00172c65';g.lineWidth=2.3;g.stroke();g.strokeStyle='#f0fffcbb';g.lineWidth=1;g.stroke()
+ g.strokeStyle='#081527dd';g.lineWidth=3.2;g.stroke();g.strokeStyle='#ffeb52';g.lineWidth=1.35;g.stroke()
 }
 function motion(){$('motion').textContent=playing?'Ⅱ':'▶';$('motion').title=playing?'Jeda animasi':'Putar animasi';$('motion').setAttribute('aria-label',$('motion').title)}
 $('motion').onclick=()=>{playing=!playing;motion()};$('param').onchange=draw

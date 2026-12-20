@@ -85,7 +85,7 @@ function showHour(n){
 function scrollHours(s){$('timeline').scrollBy({left:s*$('timeline').clientWidth*.84,behavior:'smooth'})}
 function syncTheme(){
  let doc;try{doc=$('frame').contentDocument}catch{}
- if(doc?.body&&!full)doc.body.style.background='linear-gradient(170deg,'+getComputedStyle(document.documentElement).getPropertyValue('--skyTint')+' 0%,#0d2335 64%) fixed'
+ if(doc?.body)doc.documentElement.style.setProperty('--skyTint',getComputedStyle(document.documentElement).getPropertyValue('--skyTint'))
 }
 $('frame').addEventListener('load',syncTheme)
 let skyKey=''

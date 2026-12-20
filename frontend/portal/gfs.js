@@ -4,7 +4,7 @@
    root.classList.add('embedded');
    try {
      const host=parent.document.documentElement;
-     const sync=()=>root.style.setProperty('--sky',getComputedStyle(host).getPropertyValue('--skyTint').trim()||'#496582');
+     const sync=()=>root.style.setProperty('--skyTint',getComputedStyle(host).getPropertyValue('--skyTint').trim()||'#496582');
      sync();
      new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['style']});
    }catch{}
@@ -36,4 +36,18 @@
    map.whenReady(locateArea)
    window.addEventListener('areaChanged',locateArea)
  }
+})();
+(()=>{
+ const rail=document.querySelector('.rel--kiri');
+ const close=()=>rail.querySelector('.sisi.terbuka .sisi-spine')?.click();
+ for(const panel of rail.querySelectorAll('.sisi')){
+  const trigger=panel.querySelector('.sisi-spine');
+  const title=document.createElement('div');
+  title.className='drawer-title';title.textContent=trigger.querySelector('.sisi-lbl').textContent;
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.ariaLabel='Tutup '+title.textContent;
+  x.onclick=()=>{close();trigger.focus()};
+  title.append(x);panel.querySelector('.sisi-body').prepend(title);
+  trigger.addEventListener('click',()=>{if(!panel.classList.contains('terbuka'))close()},true)
+ }
+ document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))close()},true)
 })();
