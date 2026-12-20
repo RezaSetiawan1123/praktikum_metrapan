@@ -1,0 +1,15 @@
+#plant-rule{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 15px;padding:12px 16px;background:var(--mc-panel);border:1px solid var(--mc-edge);border-radius:14px;color:#e2f0ff}
+#plant-rule b,.crop-date,.wet-row strong{color:var(--mc-accent)}
+#plant-rule[hidden],.planting #months,.planting #parts{display:none!important}
+.planting #key{grid-template-columns:repeat(9,minmax(0,1fr));gap:9px 5px}
+.planting #key div{border-top-width:7px}
+.planting #key small{font-size:11px}
+.planting #key b{font-size:12px}
+.crop-date{display:block;font-size:clamp(19px,1.6vw,24px);line-height:1.25;margin:8px 0}
+.planting .stat p{margin:8px 0 0}
+.wet-row{display:grid;grid-template-columns:1fr 1.3fr 1.1fr 15px;align-items:center;gap:5px;width:100%;padding:9px 8px;margin:6px 0;background:#112d46;color:#f7fbff;font-size:13px;border:1px solid #ffffff28;border-radius:10px;text-align:left}
+.wet-row b{text-align:right;font-variant-numeric:tabular-nums}
+.wet-row strong{text-align:center}
+.crop-note{font-size:13px;color:#d2e4f4;border-top:1px solid #ffffff38;padding-top:12px;margin-top:15px}
+@media(max-width:1050px){.planting #key{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){#mode{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#mode button{padding:9px 2px;font-size:12px}#plant-rule{gap:4px;font-size:12px}.wet-row{font-size:12px}.planting .stamp{padding:5px 8px;font-size:11px}}
