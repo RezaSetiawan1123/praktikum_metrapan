@@ -13,3 +13,11 @@
 .crop-note{font-size:13px;color:#d2e4f4;border-top:1px solid #ffffff38;padding-top:12px;margin-top:15px}
 @media(max-width:1050px){.planting #key{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){#mode{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#mode button{padding:9px 2px;font-size:12px}#plant-rule{gap:4px;font-size:12px}.wet-row{font-size:12px}.planting .stamp{padding:5px 8px;font-size:11px}}
+#mt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,440px)}
+#mt-tabs button{padding:8px 5px;display:grid;gap:3px;background:var(--mc-field);border:1px solid var(--mc-edge);color:white;border-radius:11px;font-size:14px}
+#mt-tabs button[aria-pressed=true]{background:#146762;border-color:var(--mc-accent)}
+#mt-tabs small{font-size:12px}
+.mt-copy{display:grid;gap:4px;flex:1 1 290px;font-size:13px}
+.crop-note a{color:var(--mc-accent)}
+.planting #key{grid-template-columns:repeat(auto-fit,minmax(min(75px,100%),1fr))}
+@media(max-width:620px){#mt-tabs small{font-size:10px}#mt-tabs button{font-size:12px;padding:7px 2px}#plant-rule{gap:10px}.planting #key{grid-template-columns:repeat(3,1fr)}}
