@@ -1169,15 +1169,19 @@ function particleColor() {
 
 const $ = (id) => document.getElementById(id);
 
+// RW-ZONE
+const rwZone = ({WIB:7,WITA:8,WIT:9})[new URLSearchParams(location.search).get('zona')] ||
+  ({'Asia/Makassar':8,'Asia/Jayapura':9})[Intl.DateTimeFormat().resolvedOptions().timeZone] || 7;
+const rwLabel = ['WIB','WITA','WIT'][rwZone-7];
 function toWIB(iso) {
   // GFS memberi waktu UTC; WIB = UTC+7.
-  return new Date(new Date(iso).getTime() + 7 * 3600 * 1000);
+  return new Date(new Date(iso).getTime() + rwZone * 3600 * 1000);
 }
 
 function fmtValid(iso) {
   // "2026-07-31T00:00:00Z" -> "Jum, 31 Jul 07:00 WIB"
   const opt = { weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" };
-  return toWIB(iso).toLocaleString("id-ID", opt).replace(/\./g, ":") + " WIB";
+  return toWIB(iso).toLocaleString("id-ID", opt).replace(/\./g, ":") + " " + rwLabel;
 }
 
 function fmtDay(iso) {
@@ -1277,6 +1281,11 @@ async function loadAdmin() {
         // Indonesia digambar oleh layer provinsi → hindari garis pantai ganda kasar.
         filter: (f) => !f.properties || f.properties.name !== "Indonesia",
       }).addTo(map);
+    }
+    // RW-COAST — garis pantai portal saat kedua berkas admin tidak tersedia.
+    if (!world && !prov) {
+      const rings=await fetch('portal/coast.json').then(r=>r.json());
+      L.polyline(rings.map(r=>r.map(([x,y])=>[y,x])),{pane:'admin',renderer,color:'#d9ecff',opacity:.8,weight:1,interactive:false}).addTo(map);
     }
     if (prov) provLayer = L.geoJSON(prov, { pane: "admin", renderer, style: styleProv }).addTo(map);
     /* GeoJSON MENTAHNYA disimpan, bukan cuma layernya. Satu layer Leaflet
@@ -2325,22 +2334,13 @@ const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep"
    datanya memang segar tapi bukan dari tempat yang seharusnya. Merah juga
    berbohong ke arah sebaliknya, sebab tidak ada yang rusak di layar. */
 function tandaiSumber() {
-  /* Lencana sumber. Asalnya cuma SATU, GitHub Actions, jadi labelnya tetap.
-     Yang berubah cuma titiknya, terisi kalau katalog mendarat dalam 24 jam
-     terakhir dan bolong kalau lebih lama. Tidak ada warna ketiga. */
-  const el = $("fresh-src-text"); if (!el) return;
-  el.textContent = "GitAction";
-  const segar = !!catalog && segar24Jam(catalog);
-  const wadah = $("fresh-src");
-  if (wadah) {
-    wadah.title = segar
-      ? "Data diperbarui GitHub Actions dalam 24 jam terakhir"
-      : "Belum ada pembaruan dari GitHub Actions dalam 24 jam terakhir";
-    wadah.style.cursor = "";
-    wadah.onclick = null;
-  }
-  const badge = $("data-fresh");
-  if (badge) badge.dataset.segar = segar ? "ya" : "tidak";
+  // RW-STATUS — umur inisialisasi, terlepas dari waktu penyalinan file.
+  const age=Date.now()-Date.parse(catalog?.run_time);
+  const known=Number.isFinite(age);
+  const status=catalog?.arsip ? "Arsip" : !known ? "" : age<0 ? "Cek jam" : age>86400000 ? "> 24 jam" : "≤ 24 jam";
+  $("fresh-src-text").textContent=status;
+  $("fresh-src").title="Umur inisialisasi model";
+  $("data-fresh").dataset.segar=catalog?.arsip ? "arsip" : known && age>=0 && age<=86400000 ? "ya" : "tidak";
 }
 
 // Dot HIJAU kalau data MENDARAT di path kita dalam 24 JAM terakhir, MERAH
@@ -2381,10 +2381,10 @@ function updateFreshness() {
   const w = toWIB(catalog.run_time);
   const hh = String(w.getUTCHours()).padStart(2, "0");
   const mm = String(w.getUTCMinutes()).padStart(2, "0");
-  const tgl = `${hh}:${mm} WIB, ${w.getUTCDate()} ${MONTHS_ID[w.getUTCMonth()]} ${w.getUTCFullYear()}`;
+  const tgl = `${hh}:${mm} ${rwLabel}, ${w.getUTCDate()} ${MONTHS_ID[w.getUTCMonth()]} ${w.getUTCFullYear()}`;
   // Model arsip (WRF Citarum) tanggalnya 2018-2019. Kalau ditulis "Last update"
   // begitu saja orang mengira situsnya basi. Ditandai terang terangan.
-  el.textContent = catalog.arsip ? `ARSIP : ${tgl}` : `Last update : ${tgl}`;
+  el.textContent = catalog.arsip ? `ARSIP : ${tgl}` : `Inisialisasi · ${tgl}`;
   const badge = $("data-fresh");
   // Model arsip tanggalnya MEMANG lama. Kalau ditandai merah, orang mengira
   // situsnya rusak padahal itu justru isi yang dijanjikan. Jadi dibiarkan abu.
@@ -3676,7 +3676,7 @@ async function init() {
       const hp = window.matchMedia("(max-width: 640px)").matches;
       /* Desktop: ke blok status di kiri atas, di bawah identitas. Dulu ke
          ".timeline" di bilah bawah, dipindah 9 Sep 2026 atas permintaan user. */
-      const host = document.querySelector(hp ? ".legend-col" : ".status");
+      const host = document.querySelector(".status");
       if (host && freshBadge.parentElement !== host) host.insertBefore(freshBadge, host.firstChild);
     };
     placeFreshBadge();

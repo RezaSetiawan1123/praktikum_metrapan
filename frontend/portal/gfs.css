@@ -1,0 +1,125 @@
+@font-face{font-family:RWIcons;src:url(vendor/symbols.woff2) format("woff2");font-display:block}
+:root{--sky:#496582;--glass:color-mix(in srgb,var(--sky) 54%,#102e49 46%);--edge:1px solid #ffffff40;--font-ui:"Segoe UI",Arial,sans-serif}
+#stage .material-symbols-outlined{font-family:RWIcons!important;font-feature-settings:"liga";text-transform:none!important}
+#stage #map{background:color-mix(in srgb,var(--sky) 60%,#06213f)}
+/* Only the grayscale base tiles are tinted. */
+#map .leaflet-tile-pane .leaflet-layer:not(.alas-citra){opacity:.55!important;mix-blend-mode:luminosity}
+#map .leaflet-tile-pane{mix-blend-mode:luminosity}
+#map .velocity-overlay{filter:drop-shadow(0 1px 1px #02244d)}
+#stage #ui,#stage #ui :is(button,input,.mono,.sisi-lbl,.lb-txt,.legend-cell){font-family:var(--font-ui)!important;letter-spacing:normal}
+#stage .scrim{opacity:.26}
+#stage #ui :is(.fresh-badge,.zoom,.search-box,.sisi-spine,.ui-bottom,.rw-brand,.sisi-body,.search-results),#map .reza-popup .leaflet-popup-content-wrapper{
+ background:color-mix(in srgb,var(--glass) 89%,transparent)!important;color:white!important;
+ border:var(--edge)!important;border-radius:16px!important;backdrop-filter:blur(16px);box-shadow:0 5px 18px #03183123!important}
+#stage #ui .status{top:16px;left:18px;gap:8px}
+#stage #ui .fresh-badge{padding:9px 14px;font-size:13px;letter-spacing:normal}
+#stage #ui #fresh-text,#stage #ui .fresh-src{font-weight:500;letter-spacing:normal;color:white;text-transform:none}
+#stage #ui .fresh-src{font-size:12px}
+#stage #data-fresh[data-segar=tidak] .fresh-src{color:#ffdf9d!important}
+#stage #ui .rw-brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;padding:5px 13px;text-decoration:none;pointer-events:auto;order:-1}
+.embedded #stage #ui .rw-brand{display:none}
+#stage #ui .alat{right:18px;top:16px;gap:9px}
+#ui .alat .lang{display:none}
+#stage #ui .search-box{padding:1px 15px;width:clamp(240px,26vw,355px)}
+#ui .alat #search-input{font-size:14px;width:100%;height:38px}
+#ui #search-input::placeholder{color:#edf5ff}
+#stage #ui .zoom{border-radius:13px!important}
+#stage #ui .zoom button{width:40px;height:39px;color:white}
+#stage #ui .zoom button:hover,#stage #ui .tl-btn:hover{background:#ffffff2b}
+#stage #ui .rel--kiri{top:146px;bottom:136px;justify-content:flex-start;gap:10px}
+.embedded #stage #ui .rel--kiri{top:110px}
+#stage #ui .sisi-spine{border-radius:0 15px 15px 0!important;height:min(124px,19vh);font-size:13px}
+#stage #ui .sisi-lbl{text-transform:none;letter-spacing:.03em;font-size:13px}
+#stage #ui .sisi-body{background:var(--glass)!important;border-radius:0 16px 16px 0!important;max-height:calc(100dvh - 275px)}
+#stage #ui .sisi-body :is(.layer-btn,.icon-btn,.lb-txt,.material-symbols-outlined,.pill,select,label){color:white!important}
+#stage #ui .sisi-body :is(.layer-btn,.icon-btn,.pill,select){background:transparent!important;border-radius:10px!important;text-transform:none;font-size:14px}
+#stage #ui .sisi-body option{background:var(--glass)}
+#stage #ui .sisi-body :is(.layer-btn,.icon-btn,.pill):is(.active,:hover){background:#ffffff30!important}
+#stage #ui .sisi-body .disabled{opacity:.45}
+#stage #ui .ui-bottom{position:absolute;inset:auto 18px 16px;margin:0;padding:10px 16px;gap:22px;align-items:center;pointer-events:auto}
+#stage #ui .timeline{margin:0;padding:0;gap:15px;width:auto}
+#stage #ui .tl-main{position:relative;min-width:0;flex:1;padding:0}
+#stage #ui .tl-cur{position:static;transform:none;text-align:center;margin-bottom:4px}
+#stage #ui #valid-time{font-size:14px;font-weight:600;letter-spacing:.025em;text-transform:none}
+#stage #ui #play-btn{background:#eff9ff;color:#214965;border:0}
+#stage #ui .legend-col{max-width:49%;align-self:center}
+#stage #ui .legend-panel{position:static;transform:none;flex-direction:row;max-width:100%;border-radius:9px;overflow-x:auto}
+#stage #ui .legend{flex-direction:row;min-width:0;flex:1;overflow-x:auto}
+#stage #ui .legend-cell{font-size:12px;font-weight:600;min-width:24px;flex:1 1 40px;height:32px;padding:0 3px}
+#stage #ui .legend-words .legend-cell{min-width:max-content}
+#stage #ui .legend-head{order:0;padding:0 9px;height:auto;width:auto;font-size:12px}
+#stage #ui .kredit{position:static;display:flex;flex-flow:row wrap;justify-content:flex-end;gap:2px 8px;color:#e1ecf7;font-size:11px;margin:0 0 6px;opacity:1}
+@media(max-width:970px){
+ #stage #ui .ui-bottom{flex-direction:column-reverse;align-items:stretch;gap:10px;inset:auto 10px 10px;padding:10px}
+ #stage #ui .legend-col,#stage #ui .timeline,#stage #ui .legend-panel{width:100%;max-width:none;flex:auto}
+ #stage #ui .kredit{justify-content:center}
+ #stage #ui .legend-col{display:block}
+ #stage #ui .rel--kiri{bottom:180px}
+ #stage #ui .sisi-body{max-height:calc(100dvh - 300px)}
+}
+@media(max-width:680px){
+ #stage #ui .status{left:9px;top:9px;gap:6px}
+ #stage #ui #data-fresh{display:flex;position:static;width:auto;height:auto;transform:none;max-width:none}
+ #stage #ui #fresh-text,#stage #ui #fresh-src{display:flex;font-size:11px;max-width:none}
+ #stage #ui .fresh-badge{padding:7px 9px;font-size:12px}
+ #stage #ui .alat{top:48px;right:9px}
+ #stage #ui .zoom-baris{flex-direction:column;gap:6px}
+ #stage #ui .zoom--fs{display:flex}
+ #stage #ui .zoom button{width:36px;height:36px}
+ #stage #ui .search-wrap{display:none}
+ #stage #ui .timeline{gap:8px}
+ #stage #ui .tl-btn--sm{display:flex;align-items:center;justify-content:center}
+ #stage #ui #valid-time{font-size:12px}
+ #stage #ui .legend-cell{height:25px;min-width:19px;font-size:10px}
+ #stage #ui .kredit{font-size:10px}
+ #stage #ui .legend-head{padding:0 5px;font-size:10px}
+ #stage #ui .sisi-spine{height:min(108px,18vh)}
+}
+#stage #ui .legend-panel{height:auto}
+#stage #ui #kredit-alas,#stage #ui .tl-ticks span{color:#deecfc;opacity:1}
+#stage #ui .sisi.terbuka{position:relative;z-index:3}
+#stage #ui .sisi.terbuka .sisi-ico{color:#bcf9ff}
+#stage #ui #sisi-param{height:auto}
+#stage #ui #sisi-model.terbuka{position:absolute;top:0;left:0}
+#stage #ui .rel:has(.terbuka) .sisi:not(.terbuka){visibility:hidden}
+#stage #ui .sisi-body .lb-txt{display:inline}
+#stage #ui .sisi-body .panel.selects{display:flex!important}
+#stage #ui .sisi-body .layers{display:flex}
+#stage .geo-lbl *{color:#e0efff;text-shadow:0 1px 3px #04192f}
+@media(max-width:680px){
+ #stage #ui .zoom--fs:not(:has(#fs-btn)){display:flex!important}
+ #stage #ui .zoom-baris{margin-top:34px}
+ #stage #ui .zoom button{padding:0}
+ #stage #ui .legend-head{flex:0 0 auto}
+ #stage #ui #fresh-src-text{display:inline}
+ #stage #ui .sisi-body{width:min(250px,75vw)}
+ #stage #ui .sisi-body .layer-btn{width:100%;justify-content:flex-start;gap:12px}
+ #stage #ui .legend-col{order:3}
+ #stage #ui .alat .search-wrap{display:block!important}
+ #stage #ui .alat .search-box{position:relative;inset:auto;width:clamp(132px,46vw,220px);padding:0 10px}
+ #stage #ui .alat #search-input{height:32px;font-size:12px}
+ #stage #ui .zoom-baris{margin-top:0}
+ #stage #ui .sisi-spine{min-height:88px}
+}
+@media(max-height:535px){
+ #stage #ui .sisi-spine{writing-mode:horizontal-tb;height:38px;min-height:0}
+ #stage #ui .sisi-lbl,#stage #ui .tl-ticks{display:none}
+ #stage #ui .sisi-body{max-height:56dvh}
+ #stage #ui .ui-bottom{padding:5px;gap:3px;bottom:4px}
+ #stage #ui .rel--kiri{top:90px;bottom:auto}
+}
+#stage #ui .sisi-body .label-caps,#stage #ui .sisi-body .select-wrap{color:white}
+#stage #ui .sisi-body .select-wrap{background:#ffffff14;border-radius:9px}
+#stage #ui .sisi-body select{border:1px solid #ffffff55}
+@media(max-width:680px){
+ #stage #ui .status{max-width:calc(100vw - 16px)}
+ #stage #ui #par-badge{max-width:47vw}
+ #stage #ui #par-badge-text{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #stage #ui .search-results{right:0;min-width:245px}
+}
+#stage #ui .rel--kiri{align-items:flex-start;justify-content:flex-start!important}
+#stage #ui #sisi-param{position:relative;top:0}
+#stage #ui .sisi-body .layer-bar{display:block!important;width:100%}
+#stage #ui #param-toggle{display:none!important}
+#stage #ui .sisi-body .layer-btn.active:not(.layer-btn--half){background:#ffffff40!important}
+#stage #ui .sisi-body .layer-btn.layer-btn--half{background:transparent!important}

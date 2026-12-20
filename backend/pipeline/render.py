@@ -351,6 +351,8 @@ def olah_angin(berkas_grib: Path, kunci: str, run: dt.datetime, fstep: int,
     """Olah satu GRIB angin menjadi gambar kecepatan, PNG data, dan velocity JSON."""
     lapisan = LAYERS[kunci]
     u, v, kisi = baca_angin(berkas_grib)
+    from backend.hybrid.collect import save
+    save(folder, run, fstep, kunci, kisi, u, v)
     nama = f"{kunci}_{run:%Y%m%d_%H}_f{fstep:03d}"
 
     png_data = folder / f"{nama}.png"
@@ -383,6 +385,8 @@ def olah_skalar(berkas_grib: Path, kunci: str, run: dt.datetime, fstep: int,
     # Ke satuan tampilan. Kali dulu baru tambah, jadi Kelvin ke Celsius memakai
     # offset dan Pascal ke hektopascal memakai to_unit.
     nilai = nilai * float(lapisan.get("to_unit", 1.0)) + float(lapisan.get("offset", 0.0))
+    from backend.hybrid.collect import save
+    save(folder, run, fstep, kunci, kisi, nilai)
     return tulis_bingkai_skalar(nilai, kisi, kunci, run,
                                 run + dt.timedelta(hours=fstep), f"f{fstep:03d}", folder)
 
