@@ -198,3 +198,16 @@ body #stage{--glass:#fffffff5;--edge:1px solid #c5d9e6}
 #stage #ui .sisi-body option{background:white;color:var(--mc-fg)}
 #stage #ui .sisi-body .select-wrap{background:#eaf4fa}
 #stage #ui .timeline input[type=range]{background:#a5c9dc;accent-color:#007a70}
+#stage #ui .legend-head{white-space:nowrap;font-weight:650;min-width:max-content}
+#stage #ui .legend-cell{font-variant-numeric:tabular-nums}
+#stage #ui .legend-cell[style*="background"]{color:var(--legend-ink,#112538)!important}
+@media(max-width:510px){
+ #stage #ui .legend:not(.legend-words) .legend-cell{min-width:21px;padding:0;font-size:11px}
+ #stage #ui .legend-head{padding:0 5px;font-size:11px}
+}
+
+#stage #ui #scale-label{font-size:12px;font-weight:650;text-align:center;line-height:1.3;letter-spacing:0;text-transform:none}
+#stage #ui #scale-label:not(:empty){margin-bottom:5px}
+#stage #ui .legend-col{display:flex;flex-direction:column}
+#stage #ui .legend-col .kredit{order:1;margin:4px 0 0}
+@media(max-width:380px){#stage #ui .legend:not(.legend-words) .legend-cell{min-width:18px;font-size:10px}}

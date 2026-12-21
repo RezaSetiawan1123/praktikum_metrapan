@@ -44,12 +44,12 @@ window.selectedArea=()=>outside?null:A[id].slice(0,4)
 function route(){
  let [tab,k]=location.hash.slice(1).split('/');tab=tab||'beranda';full=tab==='cuaca'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab))
- const child=['musiman','iklim'].includes(tab)
+ const farm=tab==='tanam',child=farm||['musiman','iklim'].includes(tab)
  document.body.className=child?'inside':full?(catalogOK===false?'weather':'inside atlas-full'):''
  $('atlas').hidden=catalogOK===false
  document.querySelector('.map').hidden=catalogOK!==false
  $('frame').hidden=!child
- if(child)$('frame').src='portal/'+tab+'.html?m='+(tab==='iklim'?climateIndex:m)+'&id='+id+'&k='+(+k||0)
+ if(child)$('frame').src='portal/'+(farm?'musiman':tab)+'.html?view='+(farm?'tanam':'peta')+'&m='+(tab==='iklim'?climateIndex:m)+'&id='+id+'&k='+(+k||0)
  else $('frame').removeAttribute('src')
  if(!child)syncAtlas()
  $('location').classList.toggle('fold',full);document.querySelector('.expand').href=full?'#beranda':'#cuaca';document.querySelector('.expand').textContent=full?'Kembali ↙':'Buka peta ⤢'
@@ -112,6 +112,12 @@ f.onpointerup=e=>{let d=drag;drag=null;if(!d||Math.hypot(e.offsetX-d[0],e.offset
  let j=at(x,y),a=$('param').selectedIndex,txt=fmt(x,2)+'°, '+fmt(y,2)+'° · '+fmt(a?val([0,5,1,2][a],j):speed(j))+' '+styles[a][2],r=$('read');r.hidden=!r.hidden&&r.textContent===txt;r.textContent=txt}
 if(/^#(?:l|t|model)=/.test(location.hash)){window.oldHash=location.hash;history.replaceState(null,'','#cuaca')}
 onhashchange=route
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==$('frame').contentWindow||!['musiman','tanam'].includes(e.data?.view))return
+ const hash='#'+e.data.view
+ history.replaceState(null,'',hash)
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===hash))
+})
 async function checkCatalog(){
  try {
   const res=await fetch('data/output/gfs/catalog.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})

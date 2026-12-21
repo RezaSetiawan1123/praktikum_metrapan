@@ -125,8 +125,11 @@ let browserZone=Intl.DateTimeFormat().resolvedOptions().timeZone
 if(['Asia/Makassar','Asia/Jayapura','Asia/Pontianak'].includes(browserZone)){
  let match=A.findIndex(a=>a[0]==='Kota '+browserZone.split('/')[1]);if(match>=0)id=match
 }
+const selectedName=new URLSearchParams(location.search).get('wilayah');
+const chosen=A.findIndex(a=>a[0]===selectedName);
+if(chosen>=0)id=chosen;
 setArea(id);route();motion();requestAnimationFrame(animate)
-if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&locReq===1)locate()}).catch(()=>{})
+if(chosen<0&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&locReq===1)locate()}).catch(()=>{})
 setInterval(()=>{clock();if(model&&!preview)showHour(0)},60000)
 setInterval(()=>{if(!document.hidden)fetchWeather()},900000)
 let resizeTimer

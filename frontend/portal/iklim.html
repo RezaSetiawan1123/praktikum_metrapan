@@ -33,9 +33,9 @@ let m=0,k=0,V,W,H,cx=160,cy=0,z=1,scale,locked=null,drag=null,moved=false;
 const boxNames=['Niño 3.4','IOD barat','IOD timur','AUSMI','WNPMI A','WNPMI B','Laut Indonesia','Niño 1+2','Niño 3','Niño 4'],names=['ENSO · Niño 3.4','IOD · DMI','Monsun Australia','Monsun Pasifik Barat Laut','Laut sekitar Indonesia','Niño 1+2','Niño 3','Niño 4','IOD bagian barat','IOD bagian timur'],boxIds=[[0],[1,2],[3],[4,5],[6],[7],[8],[9],[1],[2]],mon=i=>i==2||i==3,unit=i=>mon(i)?'m/s':'°C',state=(v,i)=>i===1?(Math.abs(v)<.005?'Seimbang':v>0?'Barat lebih hangat*':'Timur lebih hangat*'):i===2?(v>0?'Angin baratan':v<0?'Angin timuran':'Komponen zonal nol'):i===3?(v>=0?'Selisih positif':'Selisih negatif'):v>0?'Lebih hangat':v<0?'Lebih dingin':'Sesuai normal';
 const div=['#123979','#2384c8','#72c5e4','#eaf1eb','#ffbc77','#e65a3a','#8c1736'],wet=['#814827','#c98a52','#efd7a5','#eff3e6','#70d3bd','#028a93','#114277'],spd=['#f0eaff','#c7bcfa','#9686e9','#6746b6','#47277a','#2a164c','#160d2f'],moist=['#e2faf4','#98e6d2','#41c9ad','#0b9997','#126588','#16416a','#102743'];
 const layers={
-anom:['Anomali suhu laut','°C',-3,3,div,'Biru lebih dingin, merah lebih hangat dari normal. Warna ujung mencakup nilai di luar skala.'],
+anom:['Anomali suhu laut','°C',-3,3,div,'Biru berarti lebih dingin, merah lebih hangat. Putih mendekati suhu normal.'],
 sst:['Suhu laut','°C',12,32,['#133982','#2969bb','#1badc4','#61d29b','#f5e083','#fb9049','#aa243a'],'Suhu potensial air laut pada kedalaman 5 m, sebagai pendekatan suhu permukaan laut.'],
-rain:['Anomali hujan','mm/bulan',-240,240,wet,'Cokelat berarti lebih kering. Hijau hingga biru berarti hujan lebih banyak dari normal model.'],
+rain:['Anomali hujan','mm/bulan',-240,240,wet,'Cokelat berarti lebih kering, hijau lebih basah. Putih mendekati curah hujan normal model.'],
 u850:['Kecepatan angin 850 hPa','m/s',0,18,spd,'Warna menunjukkan kecepatan angin rata-rata di lapisan bawah. '],
 u200:['Kecepatan angin 200 hPa','m/s',0,60,spd,'Sirkulasi di troposfer atas. Kecepatan animasi disesuaikan untuk memudahkan pembacaan.'],
 olr:['Anomali OLR','W/m²',-45,45,div,'Nilai negatif di daerah tropis dapat menandakan awan tinggi lebih banyak. Acuan NOAA Interpolated OLR.'],

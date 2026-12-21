@@ -60,3 +60,24 @@ body #lead .reading{color:#163750}
 body #lead #condition{font-weight:600}
 body #info::backdrop{background:#19445f55}
 @media(max-width:600px){body #atlas a{font-size:12px}body .lower a{white-space:nowrap}}
+@font-face{font-family:Jakarta;src:url(vendor/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+body:not(:has(#stage)) :is(h1,h2,h3,.brand,nav a,.big,.number,.crop-date){font-family:Jakarta,"Segoe UI",sans-serif}
+header .brand{letter-spacing:-1px;font-weight:800;gap:9px}
+body:has(#atmos) header{background:#fffef8!important}
+body:not(:has(#stage)) :is(.brand,h1,h2,h3){color:#123f38!important}
+body .brand img{width:40px;height:auto}
+body .farm-link{display:inline-block;font-weight:700;margin-top:14px}
+body .rain-help{font-size:12px;margin:12px 0 0}
+body.planting .rain-help{display:none}
+body .legend #key:not(:has(section))>div{border-radius:6px;border-top-width:9px;padding:8px 3px}
+body .legend #key:not(:has(section)) small{font-size:12px}
+body #legend .grad{height:14px;border:1px solid #0002}
+body #legend #key{font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+body #legend #desc{margin-top:9px;font-size:13px;line-height:1.5}
+@media(max-width:960px){body:has(#atmos) nav{gap:14px;font-size:13px}}
+@media(max-width:720px){body:has(#atmos) nav{width:100%;justify-content:space-between;gap:4px;font-size:clamp(11px,3.1vw,14px)}body .brand img{width:33px}}
+@media(max-width:480px){body .legend #key:not(:has(section)){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body .legend #key:not(:has(section))>div{background:#f4f9fc}}
+
+body:not(:has(#stage)) :is(h1,h2,h3,.crop-date,.number){word-spacing:.05em;letter-spacing:-.025em}
+body #key .when-other{flex-wrap:wrap}
+@media(max-width:380px){body #mt-tabs small{font-size:10px}body #key .when-grid strong{font-size:10px}body #key .when-grid small{font-size:9px}}

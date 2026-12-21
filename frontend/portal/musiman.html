@@ -16,12 +16,12 @@ body{background:#071420;color:#f2f8ff}header{background:transparent;position:abs
 <div class=ocean><svg id=map viewBox="0 0 920 435" aria-label="Peta curah hujan per kabupaten dan kota"><g id=world><g id=land></g><g id=borders></g><path id=focus></path><g id=labels></g><g id=pin></g></g></svg>
 <div class=stamp id=stamp></div><div class=compass>U<svg viewBox="0 0 20 24" width="18"><path fill="#214761" d="M10 0L1 23l9-6z"/><path fill="#85a7b9" d="M10 0l9 23-9-6z"/></svg></div>
 <button class=reset onclick="fit(scope())">Atur ulang peta</button><div class=zoom><button aria-label="Perbesar" onclick="zoom(1.55)">+</button><button aria-label="Perkecil" onclick="zoom(1/1.55)">−</button></div></div>
-<div class=legend><div class=row><b id=measure></b><small><i class=rule></i>Kabupaten/kota &nbsp; <i class="rule heavy"></i>Provinsi</small></div><div class=key id=key></div></div></article><aside id=side></aside></div>
+<div class=legend><div class=row><b id=measure></b><small><i class=rule></i>Kabupaten/kota &nbsp; <i class="rule heavy"></i>Provinsi</small></div><div class=key id=key></div><p class="rain-help">Warna menunjukkan total hujan selama satu bulan. 1 mm hujan setara dengan 1 liter air per meter persegi.</p></div></article><aside id=side></aside></div>
 <div class=foot><div>Prakiraan eksperimental · <a href="https://open-meteo.com/en/docs/seasonal-forecast-api">Open-Meteo / ECMWF</a> · CC BY 4.0</div><div>Batas BPS 2020 · <a href="https://data.humdata.org/dataset/cod-ab-idn">OCHA / HDX</a> · CC BY-IGO</div></div></main>
 <div id=tip hidden></div><dialog id=info><div class=row><h2>Cara membaca peta</h2><button class=close aria-label="Tutup" onclick="$('info').close()">×</button></div>
 <p><b>Bagaimana awal tanam diperkirakan?</b> Tiap bulan dibagi menjadi awal (1–10), pertengahan (11–20), dan akhir (21 sampai akhir bulan), mengikuti WIB. Kami mencari tiga periode berurutan dengan hujan minimal 50 mm di masing-masing periode. Tanggal yang ditampilkan adalah periode pertama yang memenuhi syarat.</p>
 <p><b>Kalender MT</b> mengikuti pembagian <a href="https://pascapanen.brmp.pertanian.go.id/berita/brmp-pascapanen-dorong-peningkatan-produktivitas-pertanian" target="_blank" rel="noopener">BRMP Pascapanen</a>. Pada tiap MT, periode pertama harus masuk periode yang dipilih. Dua periode sesudahnya boleh melewati batas bulan atau MT. Hujan yang berlanjut dari MT sebelumnya tidak menunjukkan awal musim hujan baru.</p>
-<p><b>Cakupan prakiraan.</b> Setiap warna menunjukkan waktu pertama yang memenuhi syarat. Pilih angka pada legenda untuk menyorot wilayah. “Belum memenuhi” berarti tidak ditemukan rangkaian lengkap dalam periode yang diuji. “Data kurang” berarti ada nilai hilang atau rangkaian di ujung prakiraan belum dapat dikonfirmasi. Jika hanya sebagian MT tercakup, hasil hanya berlaku untuk bagian itu.</p>
+<p><b>Cakupan prakiraan.</b> Setiap warna menunjukkan waktu pertama yang memenuhi syarat. Pilih angka pada legenda untuk menyorot wilayah. “Belum memenuhi syarat hujan” berarti tidak ditemukan rangkaian lengkap dalam periode yang diuji. “Data belum cukup” berarti ada nilai hilang atau rangkaian di ujung prakiraan belum dapat dikonfirmasi. Jika hanya sebagian MT tercakup, hasil hanya berlaku untuk bagian itu.</p>
 <p><b>Acuan konsep</b> diambil dari <a href="https://agroklimat.brmp.pertanian.go.id/index.php/layanan/layanan-brmp-agroklimat-dan-hidrologi-pertanian/siap-tanam-20-last-update-20-juli-2026" target="_blank" rel="noopener">SIAP TANAM 2.0 BRMP</a>. SIAP TANAM menggunakan prakiraan hujan BMKG serta neraca air untuk pola dan luas tanam. MeteoClima hanya menguji hujan. Hasil ini bukan rekomendasi resmi BRMP, jaminan kecukupan air, atau kepastian lahan siap ditanami lagi.</p>
 <p><b>Warna pada peta hujan</b> menunjukkan perkiraan jumlah hujan selama periode yang dipilih. Misalnya 100 mm setara dengan 100 liter air per meter persegi selama periode itu.</p>
 <p><b>Pilih wilayah</b> dengan mengetuk peta atau memakai kolom pencarian. Ketuk lagi wilayah, pin, atau laut untuk menghapus pilihan. Geser peta saat diperbesar.</p>
@@ -82,19 +82,24 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))$('d
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('info').open){if(!$('drop').hidden)$('drop').hidden=true;else clearPin()}})
 function btn(label,selected,code){return '<button aria-pressed="'+!!selected+'" class="'+(selected?'on':'')+'" onclick="'+code+';draw()">'+label+'</button>'}
 </script>
-<script src="planting.js"></script>
+<script src="rain-rule.js"></script><script src="planting.js"></script>
 <script>
+function changeView(farm){
+ if(parent!==window)parent.postMessage({view:farm?'tanam':'musiman'},location.origin);
+ history.replaceState(null,'',location.pathname+'?view='+(farm?'tanam':'peta')+'&m='+m+(k===null?'':'&id='+k));
+ planting=farm;draw()
+}
 function draw(){
  document.body.classList.toggle('planting',planting);
  $('plant-rule').hidden=!planting;
  document.querySelector('main h1').textContent=planting?'Perkiraan awal tanam':'Prakiraan hujan Indonesia';
- $('mode').innerHTML=btn('Hujan bulanan',!planting,'planting=false')+btn('Musim tanam',planting,'planting=true');
+ $('mode').innerHTML=btn('Hujan bulanan',!planting,'changeView(false)')+btn('Musim tanam',planting,'changeView(true)');
  $('months').innerHTML=months.map((s,i)=>btn(s.slice(0,3),i===m,'m='+i)).join('');
  let ids=scope(),counts=[0,0,0,0];
  if(planting)wetMap(ids);else{
  resetHighlight();
  $('measure').textContent='Curah hujan (mm/bulan)';
- let [l,h,r]=ranges(),cuts=['< '+l,l+'–'+h,'> '+h+'–'+r,'> '+r];
+ let [l,h,r]=ranges(),cuts=['Di bawah '+l,l+' – '+h,'Di atas '+h+' s.d. '+r,'Di atas '+r];
  $('key').innerHTML=names.map((s,i)=>'<div style="border-color:'+colors[i]+'"><b>'+s+'</b><small>'+cuts[i]+'</small></div>').join('');
  $('stamp').innerHTML='<b>'+period()+'</b><small>'+(prov.value||'Indonesia')+'</small>';
  ids.forEach(i=>counts[cat(rain(i))]++);

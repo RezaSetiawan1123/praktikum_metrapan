@@ -1,17 +1,4 @@
-// SEAS5 stores tenths of a millimetre, with one monthly total before each triplet.
-// Only the first dasarian must be inside the selected planting period.
-function firstWetSequence(values,first=0,end=values.length){
- if(first<0||first>=end)return {start:null,outside:true};
- for(let i=first;i<end;i++){
-  const group=values.slice(i,i+3);
-  if(group.some(v=>Number.isFinite(v)&&v>=0&&v<500))continue;
-  if(group.some(v=>!Number.isFinite(v)||v<0))return {start:null,missing:true};
-  if(group.length<3)return {start:null,pending:group.length};
-  return {start:i,continued:i===first&&i>0&&values[i-1]>=500};
- }
- return {start:null};
-}
-let planting=false;
+let planting=new URLSearchParams(location.search).get('view')==='tanam';
 const periods=F.months.flatMap((ym,i)=>[1,2,3].map(j=>({
  month:i,part:j,date:part(i,j)+' '+months[i],
  short:part(i,j)+' '+months[i],slot:i*4+j
@@ -47,7 +34,7 @@ function wetClass(i){
  if(r.missing||r.pending)return 'missing';
  return r.start===null?'none':String(r.start);
 }
-const statusNames={none:'Belum memenuhi',missing:'Data kurang',outside:'Di luar prakiraan'};
+const statusNames={none:'Belum memenuhi syarat hujan',missing:'Data belum cukup',outside:'Di luar prakiraan'};
 function wetColor(key){
  if(key==='none')return '#91a3b4';
  if(key==='missing'||key==='outside')return '#fafcff';
@@ -79,7 +66,7 @@ function highlight(key){
   shape.style.opacity=highlighted===null||wetClass(i)===highlighted&&(!prov.value||A[i][1]===prov.value)?'1':'.15'
  });
  $('key').querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot===highlighted));
- $('legendHint').textContent=highlighted===null?'Angka menunjukkan jumlah wilayah. Pilih angka untuk menyorot peta.':(statusNames[key]||dateText(periods[+key]))+' · Pilih lagi untuk membatalkan.';
+ $('legendHint').textContent=highlighted===null?'Angka menunjukkan jumlah wilayah. Pilih angka untuk menyorot wilayah di peta.':(statusNames[key]||dateText(periods[+key]))+' · Pilih lagi untuk membatalkan.';
 }
 
 function wetMap(ids){
@@ -94,12 +81,12 @@ function wetMap(ids){
  };
  let html='';
  if(first>=0){
-  html='<section class="when-grid"><strong>Bulan</strong>'+partsName.map((t,j)=>'<strong>'+t+'<small>'+['1–10','11–20','21–akhir'][j]+'</small></strong>').join('');
+  html='<section class="when-grid"><strong>Bulan</strong>'+partsName.map((t,j)=>'<strong>'+t+'<small>'+['1–10','11–20','21–akhir bulan'][j]+'</small></strong>').join('');
   for(let t=first;t<end;t+=3){
    const month=periods[t].month;
    html+='<strong>'+months[month].split(' ')[0]+'<small>'+F.months[month].slice(0,4)+'</small></strong>'+[0,1,2].map(j=>chip(String(t+j))).join('');
   }
-  html+='</section><section class="when-other">'+chip('none')+chip('missing')+'</section><small id="legendHint" aria-live="polite">Angka menunjukkan jumlah wilayah. Pilih angka untuk menyorot peta.</small>';
+  html+='</section><section class="when-other">'+chip('none')+chip('missing')+'</section><small id="legendHint" aria-live="polite">Angka menunjukkan jumlah wilayah. Pilih angka untuk menyorot wilayah di peta.</small>';
  }else html='<section class="when-other">'+chip('outside')+'</section><small id="legendHint"></small>';
  $('key').innerHTML=html;
  $('key').querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>highlight(b.dataset.slot));

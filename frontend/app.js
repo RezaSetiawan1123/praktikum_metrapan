@@ -288,7 +288,7 @@ const LEGENDS = {
     cells: [["5", "#ddd6ff", 0], ["10", "#c7bcfa", 0], ["15", "#b0a1f5", 0], ["20", "#9686e9", 0], ["25", "#8064d0", 1], ["34", "#6746b6", 1], ["48", "#543495", 1], ["64", "#47277a", 1], ["80", "#351d61", 1], ["100", "#2a164c", 1], ["120+", "#160d2f", 1]],
   },
   rain_surface: {
-    head: "mm",
+    head: "mm/jam",
     cells: [["2", "#14378f", 1], ["4", "#2360c8", 1], ["8", "#22a5e0", 0], ["10", "#23d3c0", 0],
             ["15", "#35c84a", 0], ["20", "#8ed82a", 0], ["25", "#ead821", 0], ["30", "#f5a91e", 0],
             ["35", "#f2701c", 1], ["40", "#e42320", 1], ["50", "#e33bbf", 1], ["60", "#8a29c8", 1]],
@@ -1357,6 +1357,15 @@ function tandaiSpineParameter(layerKey) {
 /* Legenda untuk layer yang sedang jadi ALAS. Ikut aturan yang sama dengan
    legenda utama, cuma kotaknya lebih kecil, sebab dia keterangan pendamping
    bukan keterangan pokok. */
+// Choose label contrast from the actual legend swatch.
+function legendInk(color, dark) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return dark ? "#fff" : "#000";
+  const [r,g,b] = color.slice(1).match(/../g).map(pair => {
+    const c = parseInt(pair,16)/255;
+    return c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
+  });
+  return .2126*r + .7152*g + .0722*b > .179 ? "#000" : "#fff";
+}
 function renderLegendaAlas() {
   const baris = $("legend-alas");
   if (!baris) return;
@@ -1371,7 +1380,7 @@ function renderLegendaAlas() {
     cells.innerHTML = def.cells.map(([label, bg, dark]) =>
       (bg === "transparent"
         ? `<div class="legend-cell kotak-catur${dark ? " dark" : ""}">${label}</div>`
-        : `<div class="legend-cell${dark ? " dark" : ""}" style="background:${bg}">${label}</div>`)
+        : `<div class="legend-cell${dark ? " dark" : ""}" style="background:${bg};--legend-ink:${legendInk(bg,dark)}">${label}</div>`)
     ).join("");
   }
 }
@@ -1386,6 +1395,17 @@ function renderLegend(layerKey) {
      dengan apa pun di peta itu lebih menyesatkan daripada tidak ada. */
   const panel = document.querySelector(".legend-col > .legend-panel");
   if (panel) panel.style.display = def ? "" : "none";
+  const scaleLabel = $("scale-label");
+  if (scaleLabel) {
+    const guide = {
+      rain_surface:"Laju hujan · milimeter per jam",
+      rain_accum_surface:"Total hujan selama 24 jam",
+      wind_surface:"Kecepatan angin · 1 knot ≈ 1,85 km/jam",
+      temp_surface:"Suhu udara pada ketinggian 2 meter",
+      humidity_surface:"Kelembapan udara · makin tinggi, makin lembap"
+    };
+    scaleLabel.textContent = def ? guide[layerKey] || tombolLayer(layerKey)?.querySelector(".lb-txt")?.textContent.trim() || "" : "";
+  }
   if (!def || !head || !cells) return;
   isiKepalaLegenda(head, layerKey, def.head);
   tandaiSpineParameter(layerKey);
@@ -1393,7 +1413,7 @@ function renderLegend(layerKey) {
   cells.innerHTML = def.cells.map(([label, bg, dark]) =>
     (bg === "transparent"
       ? `<div class="legend-cell kotak-catur${dark ? " dark" : ""}">${label}</div>`
-      : `<div class="legend-cell${dark ? " dark" : ""}" style="background:${bg}">${label}</div>`)
+      : `<div class="legend-cell${dark ? " dark" : ""}" style="background:${bg};--legend-ink:${legendInk(bg,dark)}">${label}</div>`)
   ).join("");
 }
 
@@ -2783,7 +2803,7 @@ let cityData = null, cityDataLoading = null, cityIndexByName = null;
 // Derajat & persen menempel ke angka, sisanya diberi spasi (31°C, 88%, 12 kt).
 const CITY_UNIT = {
   wind_surface: { u: "kt", d: 0 },
-  rain_surface: { u: "mm", d: 1 },
+  rain_surface: { u: "mm/jam", d: 1 },
   rain_accum_surface: { u: "mm", d: 0 },
   temp_surface: { u: "\u00b0C", d: 0 },
   humidity_surface: { u: "%", d: 0 },
