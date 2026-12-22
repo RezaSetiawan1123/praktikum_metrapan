@@ -12,13 +12,13 @@ body:has(#atmos) header{background:#fffffff5!important;border-bottom:1px solid v
 body:not(:has(#stage)) :is(article,aside,.brief,dialog,.card,.step,nav#months,.switch,.more,#pick,#drop,.panel:not(.map),#results,#plant-rule){background:var(--mc-panel);border-color:var(--mc-edge);color:var(--mc-fg);box-shadow:var(--shadow);border-radius:18px}
 body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip,.filters,footer){border-color:var(--mc-edge);color:var(--mc-fg)}
 body:not(:has(#stage)) :is(.tools,.legend,#legend,#storybar,.range,.rainstrip){background:#fff}
-body:not(:has(#stage)) :is(button,select,input:not([type=checkbox],[type=range]),#atlas .expand,#geo,#q,#timeline button,#bars button,#indices button,#mt-tabs button,#key [data-slot]){background:var(--mc-field)!important;color:var(--mc-fg)!important;border-color:var(--mc-edge);border-radius:11px}
-body:not(:has(#stage)) :is(button:not(:disabled):hover,#key button:not(:disabled):hover,#timeline button:hover,#indices button:hover,#bars button:hover){background:#e4f3fc!important;color:#104a73!important}
+body:not(:has(#stage)) :is(button,select,input:not([type=checkbox],[type=range]),#atlas .expand,#geo,#q,#timeline button,#bars button,#mt-tabs button,#key [data-slot]){background:var(--mc-field)!important;color:var(--mc-fg)!important;border-color:var(--mc-edge);border-radius:11px}
+body:not(:has(#stage)) :is(button:not(:disabled):hover,#key button:not(:disabled):hover,#timeline button:hover,#bars button:hover){background:#e4f3fc!important;color:#104a73!important}
 body:not(:has(#stage)) :is(button.on,.bar.active,.step.chosen,.card.active,button[aria-pressed=true],#mt-tabs button[aria-pressed=true],#key button[aria-pressed=true],#timeline button.selected,#bars button.chosen){background:var(--selected)!important;color:#075952!important;box-shadow:inset 0 0 0 1.5px #159886}
 body:not(:has(#stage)) :is(.stat,.tipbox,.hint,.badge){background:#e8f8f5!important;color:#125852!important;border-color:#bde6de}
 body:not(:has(#stage)) :is(.stamp,#tip,#read,#valid){background:#ffffffef!important;color:var(--mc-fg)!important;box-shadow:var(--shadow);border-color:var(--mc-edge)}
-body:not(:has(#stage)) :is(p,.source,.smallnote,.key,.sub,.desc,.storynote,.gray,.muted,small,.foot,#meta,.step span,footer,.tools label,#desc,#reason,.crop-note,#legendHint,.stats,#liveStats>div,#clock,#notice,#liveMeta,#advice,#condition span,#month,.switch span){color:var(--mc-muted)!important}
-body:not(:has(#stage)) :is(.label,.step b,.number,.number span,.card b,.key b,.bar b,.range label,#measure,#maptitle,.stamp b,.stamp small,aside b,h1,h2,h3,.line,.compass,.brand,.brand span,nav a,#liveStats b,#bars b,#indices b,#days,.headline,.reading,.place){color:var(--mc-fg)!important;text-shadow:none}
+body:not(:has(#stage)) :is(p,.source,.smallnote,.key,.sub,.desc,.storynote,.gray,.muted,small,.foot,#meta,.step span,footer,.tools label,#desc,#reason,.crop-note,#legendHint,.stats,#liveStats>div,#clock,#notice,#liveMeta,#advice,#condition span,.switch span){color:var(--mc-muted)!important}
+body:not(:has(#stage)) :is(.label,.step b,.number,.number span,.card b,.key b,.bar b,.range label,#measure,#maptitle,.stamp b,.stamp small,aside b,h1,h2,h3,.line,.compass,.brand,.brand span,nav a,#liveStats b,#bars b,#days,.headline,.reading,.place){color:var(--mc-fg)!important;text-shadow:none}
 body:not(:has(#stage)) :is(.ey,#axis,.big,.textlink,.foot a,footer a,dialog a,.tipbox b,.lower a,.over,#meta b,.crop-date,.crop-note a,nav a.active){color:var(--mc-accent)!important}
 body nav a.active{border-color:#048879}
 body .brand svg{stroke:#008978!important}
@@ -81,3 +81,6 @@ body #legend #desc{margin-top:9px;font-size:13px;line-height:1.5}
 body:not(:has(#stage)) :is(h1,h2,h3,.crop-date,.number){word-spacing:.05em;letter-spacing:-.025em}
 body #key .when-other{flex-wrap:wrap}
 @media(max-width:380px){body #mt-tabs small{font-size:10px}body #key .when-grid strong{font-size:10px}body #key .when-grid small{font-size:9px}}
+
+#plantDate{display:block;font-size:clamp(21px,3vw,29px);margin:16px 0 8px;color:var(--mc-accent)}
+#plantSummary .muted{line-height:1.55}

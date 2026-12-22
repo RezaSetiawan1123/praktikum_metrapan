@@ -1,7 +1,7 @@
 const run=new Date(D.run||'2026-12-20T00:00:00Z'), validDate=t=>new Date(run.getTime()+3600000*(zoneOffset+t))
-const season=D.season||['202701','202702','202703','202704','202705','202706'],climate=D.climate||season
-let catalogOK=null,climateIndex=0
-const $=s=>document.getElementById(s), A=D.areas,M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],fmt=(v,n=1)=>v.toFixed(n).replace('.',','),signed=v=>(v>0?'+':'')+fmt(v,2),time=t=>validDate(t).toISOString().slice(11,16).replace(':','.'),day=t=>validDate(t).toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),data=D.gfs.map(([t,...vs])=>[t,...vs.map(s=>new Int16Array(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer))])
+const season=D.season||['202701','202702','202703','202704','202705','202706']
+let catalogOK=null
+const $=s=>document.getElementById(s), A=D.areas,M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],fmt=(v,n=1)=>v.toFixed(n).replace('.',','),time=t=>validDate(t).toISOString().slice(11,16).replace(':','.'),day=t=>validDate(t).toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),data=D.gfs.map(([t,...vs])=>[t,...vs.map(s=>new Int16Array(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer))])
 let id=A.findIndex(a=>/Bandar Lampung/i.test(a[0])),m=0,t=0,index=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,full=false
 t=data.reduce((best,row,i)=>Math.abs(+run+row[0]*3600000-Date.now())<Math.abs(+run+data[best][0]*3600000-Date.now())?i:best,0)
 const at=(x,y)=>Math.round(20*4-y*4)*321+Math.round((x-80)*4),val=(i,j=index)=>data[t][i][j]/10,speed=j=>Math.hypot(val(3,j),val(4,j))
@@ -12,17 +12,29 @@ function update(){
  $('rainy').style.display=val(5)>0?'':'none';$('sunny').style.display=(validDate(h).getUTCHours()>=18||validDate(h).getUTCHours()<6)||val(5)>1?'none':''
  $('hours').innerHTML=data.map(([h,T],i)=>'<button title="'+day(h)+' '+time(h)+' '+zoneName+'" onclick="t='+i+';update()" class="'+(t===i?'chosen':'')+'">'+time(h).slice(0,2)+'<b>'+Math.round(T[index]/10)+'°</b></button>').join('')
  $('valid').textContent='GFS · '+day(h)+' · '+time(h)+' '+zoneName;$('rainTitle').textContent='Hujan di '+$('city').textContent
- change(0);draw()
+ change(0);showPlanting();draw()
 }
 function change(i){
- m=(6+m+i)%6;let ci=climate.indexOf(season[m]);climateIndex=ci>=0?ci:Math.min(5,Math.max(0,m));let a=A[id][4];$('bars').innerHTML=a.map((v,j)=>'<button onclick="change('+(j-m)+')" class="'+(j===m?'chosen':'')+'"><b>'+fmt(v/10,0)+'</b><i style="height:'+Math.max(2,v*74/Math.max(...a))+'px"></i>'+M[+season[j].slice(-2)-1]+'</button>').join('')
- $('month').textContent=monthName(climate[climateIndex])+(ci<0?' · Periode CFSv2 berbeda':' · Prakiraan bulanan')
- $('indices').innerHTML=['Niño 3.4','IOD · DMI','Monsun Australia','Laut Indonesia'].map((n,j)=>{
- let k=[0,1,2,4][j],vs=D.idx.map(r=>r[k]),lo=Math.min(...vs),hi=Math.max(...vs),y=v=>28-24*(v-lo)/(hi-lo||1),col=['#c85020','#7543cb','#136fac','#078576'][j]
- return '<button onclick="openIndex('+k+')">'+n+'<b>'+signed(vs[climateIndex])+' <small>'+(j===2?'m/s':'°C')+'</small></b><svg viewBox="0 0 110 34" preserveAspectRatio="none"><polyline points="'+vs.map((v,i)=>(5+i*20)+','+y(v)).join(' ')+'" stroke="'+col+'" stroke-width="2" fill="none"/><circle cx="'+(5+climateIndex*20)+'" cy="'+y(vs[climateIndex])+'" r="3.5" fill="'+col+'"/></svg></button>'
- }).join('')
+ m=(6+m+i)%6;let a=A[id][4];$('bars').innerHTML=a.map((v,j)=>'<button onclick="change('+(j-m)+')" class="'+(j===m?'chosen':'')+'"><b>'+fmt(v/10,0)+'</b><i style="height:'+Math.max(2,v*74/Math.max(...a))+'px"></i>'+M[+season[j].slice(-2)-1]+'</button>').join('')
 }
-function openIndex(i){location.hash='iklim/'+i}
+let plantingData
+function showPlanting(){
+ const row=plantingData?.areas[id]
+ $('plantTitle').textContent='Perkiraan awal tanam di '+A[id][0]
+ const date=$('plantDate'),note=$('plantNote')
+ if(!row||row[0]!==A[id][0]||row[1]!==A[id][1]){
+  date.textContent=plantingData===undefined?'Memuat prakiraan…':'Data belum tersedia'
+  note.textContent=''
+  return
+ }
+ const result=firstWetSequence(row[2]),i=result.start
+ date.textContent=i===null?(result.missing||result.pending?'Data belum cukup':'Belum memenuhi syarat hujan'):
+  ['Awal','Pertengahan','Akhir'][i%3]+' '+monthName(plantingData.months[Math.floor(i/3)])
+ note.textContent='Syarat hujan minimal 50 mm per dasarian selama tiga dasarian berturut-turut.'+
+  (i===0?' Hujan mungkin sudah dimulai sebelumnya.':'')
+}
+fetch('portal/regions.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)
+ .then(data=>{plantingData=data;showPlanting()})
 function toggleLocal(){$('location').classList.toggle('fold')}
 function monthName(ym){return M[+ym.slice(-2)-1]+' '+ym.slice(0,4)}
 $('period').textContent=monthName(season[0])+' – '+monthName(season.at(-1))
@@ -42,14 +54,14 @@ function syncAtlas(){
 }
 window.selectedArea=()=>outside?null:A[id].slice(0,4)
 function route(){
- let [tab,k]=location.hash.slice(1).split('/');tab=tab||'beranda';full=tab==='cuaca'
+ let [tab,k]=location.hash.slice(1).split('/');if(!['cuaca','musiman','tanam'].includes(tab))tab='beranda';full=tab==='cuaca'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab))
- const farm=tab==='tanam',child=farm||['musiman','iklim'].includes(tab)
+ const farm=tab==='tanam',child=farm||tab==='musiman'
  document.body.className=child?'inside':full?(catalogOK===false?'weather':'inside atlas-full'):''
  $('atlas').hidden=catalogOK===false
  document.querySelector('.map').hidden=catalogOK!==false
  $('frame').hidden=!child
- if(child)$('frame').src='portal/'+(farm?'musiman':tab)+'.html?view='+(farm?'tanam':'peta')+'&m='+(tab==='iklim'?climateIndex:m)+'&id='+id+'&k='+(+k||0)
+ if(child)$('frame').src='portal/'+(farm?'musiman':tab)+'.html?view='+(farm?'tanam':'peta')+'&m='+m+'&id='+id+'&k='+(+k||0)
  else $('frame').removeAttribute('src')
  if(!child)syncAtlas()
  $('location').classList.toggle('fold',full);document.querySelector('.expand').href=full?'#beranda':'#cuaca';document.querySelector('.expand').textContent=full?'Kembali ↙':'Buka peta ⤢'

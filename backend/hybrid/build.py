@@ -13,25 +13,17 @@ def target():
     base=utc if utc.day>=7 else utc.replace(day=1)-dt.timedelta(days=1)
     first=(base.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     return first
-def refresh(which):
-    child=HERE/which
+def refresh():
+    child=HERE/'seas'
     def go(script,*args):
         subprocess.run([sys.executable,script,*args],cwd=child,check=True,timeout=1700)
-    if which=='seas':
-        start=target().strftime('%Y-%m')
-        go('fetch.py',start)
-        go('aggregate.py',start)
-        out=child/'edition.json'
-        d=json.loads(out.read_text())
-        assert len(d['areas'])==514 and [m.replace('-','') for m in d['months']]==months(target())
-    else:
-        last=utc-dt.timedelta(days=2)
-        if last.day<3:last=last.replace(day=1)-dt.timedelta(days=1)
-        go('refresh.py',*[(last-dt.timedelta(days=j)).strftime('%Y%m%d') for j in (2,1,0)])
-        out=child/'data.json'
-        d=json.loads(out.read_text())
-        assert len(d['fields'])==len(d['indices'])==len(d['months'])==6
-    dest=CACHE/which/'valid.json'
+    start=target().strftime('%Y-%m')
+    go('fetch.py',start)
+    go('aggregate.py',start)
+    out=child/'edition.json'
+    d=json.loads(out.read_text())
+    assert len(d['areas'])==514 and [m.replace('-','') for m in d['months']]==months(target())
+    dest=CACHE/'seas'/'valid.json'
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.with_suffix('.tmp').write_bytes(out.read_bytes())
     dest.with_suffix('.tmp').replace(dest)
@@ -69,29 +61,24 @@ def build():
     d=json.loads(file.read_text().removeprefix('const D='))
     gfs(d)
     outputs=[]
-    for name,page in [('seas','musiman'),('cfs','iklim')]:
-        p=WEB/(page+'.html')
-        pre,rest=p.read_text().split('const F=',1)
-        raw,post=rest.split('};',1)
-        source=CACHE/name/'valid.json'
-        obj=json.loads(source.read_text() if source.exists() else raw+'}')
-        if name=='seas':
-            assert len(obj['areas'])==514 and all(x[0]==y[0] for x,y in zip(obj['areas'],d['areas'],strict=True))
-            d['areas']=[[a[0],a[1],a[3],a[4],a[6][::4]] for a in obj['areas']]
-            outputs.append((WEB/'regions.json',cover_data(obj)))
-            d['season']=[m.replace('-','') for m in obj['months']]
-        else:
-            d.update(idx=obj['indices'],climate=obj['months'])
-        print(page,obj['months'])
-        if source.exists():
-            outputs.append((p,pre+'const F='+json.dumps(obj,separators=(',',':')).replace('</','<\\/')+';'+post))
+    p=WEB/'musiman.html'
+    pre,rest=p.read_text().split('const F=',1)
+    raw,post=rest.split('};',1)
+    source=CACHE/'seas'/'valid.json'
+    obj=json.loads(source.read_text() if source.exists() else raw+'}')
+    assert len(obj['areas'])==514 and all(x[0]==y[0] for x,y in zip(obj['areas'],d['areas'],strict=True))
+    d['areas']=[[a[0],a[1],a[3],a[4],a[6][::4]] for a in obj['areas']]
+    outputs.append((WEB/'regions.json',cover_data(obj)))
+    d['season']=[m.replace('-','') for m in obj['months']]
+    print('musiman',obj['months'])
+    if source.exists():
+        outputs.append((p,pre+'const F='+json.dumps(obj,separators=(',',':')).replace('</','<\\/')+';'+post))
     for p,s in outputs:atomic(p,s)
     atomic(file,'const D='+json.dumps(d,separators=(',',':')))
 if __name__=='__main__':
     cmd=sys.argv[1] if len(sys.argv)>1 else 'build'
     if cmd=='keys':
         print('seas='+target().strftime('%Y%m'))
-        print('cfs='+utc.strftime('%Y%m%d'))
-    elif cmd in ['seas','cfs']: refresh(cmd)
+    elif cmd=='seas': refresh()
     elif cmd=='build': build()
-    else:raise SystemExit('Pilih build, keys, seas, atau cfs.')
+    else:raise SystemExit('Pilih build, keys, atau seas.')

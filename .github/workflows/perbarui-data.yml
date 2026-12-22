@@ -70,7 +70,7 @@ jobs:
                   assert (p/frame['preview_image']).is_file()
           PY
 
-      - name: Tentukan periode iklim
+      - name: Tentukan periode SEAS5
         id: periode
         run: python -m backend.hybrid.build keys >> "$GITHUB_OUTPUT"
 
@@ -81,14 +81,6 @@ jobs:
           path: backend/hybrid/cache/seas
           key: reza-seas-v1-${{ steps.periode.outputs.seas }}
           restore-keys: reza-seas-v1-
-
-      - name: Pulihkan CFSv2 harian
-        id: cfs
-        uses: actions/cache/restore@v4
-        with:
-          path: backend/hybrid/cache/cfs
-          key: reza-cfs-v1-${{ steps.periode.outputs.cfs }}
-          restore-keys: reza-cfs-v1-
 
       - name: Perbarui SEAS5 jika periode berubah
         id: ambilseas
@@ -104,26 +96,10 @@ jobs:
           path: backend/hybrid/cache/seas
           key: reza-seas-v1-${{ steps.periode.outputs.seas }}
 
-      - name: Perbarui CFSv2 jika tanggal berubah
-        id: ambilcfs
-        if: steps.cfs.outputs.cache-hit != 'true'
-        continue-on-error: true
-        timeout-minutes: 30
-        run: |
-          python -m pip install -r backend/hybrid/cfs/requirements.txt
-          python -m backend.hybrid.build cfs
-
-      - name: Simpan CFSv2 terverifikasi
-        if: steps.ambilcfs.outcome == 'success'
-        uses: actions/cache/save@v4
-        with:
-          path: backend/hybrid/cache/cfs
-          key: reza-cfs-v1-${{ steps.periode.outputs.cfs }}
-
       - name: Satukan beranda dan peta
         run: |
-          if [ "${{ steps.ambilseas.outcome }}" = "failure" ] || [ "${{ steps.ambilcfs.outcome }}" = "failure" ]; then
-            echo "::warning::Satu produk iklim gagal diperbarui. Gunakan edisi terakhir yang tersedia dan periksa tanggal di peta."
+          if [ "${{ steps.ambilseas.outcome }}" = "failure" ]; then
+            echo "::warning::Prakiraan SEAS5 gagal diperbarui. Gunakan edisi terakhir yang tersedia dan periksa tanggal di peta."
           fi
           python -m backend.hybrid.build
 

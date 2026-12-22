@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MeteoClima — Cuaca, iklim, dan pertanian Indonesia</title>
+<title>MeteoClima — Cuaca, musim, dan pertanian Indonesia</title>
 <meta name="description" content="Cari prakiraan cuaca, curah hujan, dan perkiraan awal tanam di kabupaten atau kota Anda.">
 <script>
-function oldLink(){if(/^#(beranda|cuaca|musiman|iklim|tanam|l=|t=|model=)/.test(location.hash)) location.replace('dashboard.html'+location.search+location.hash)}
+function oldLink(){if(/^#(beranda|cuaca|musiman|tanam|l=|t=|model=)/.test(location.hash)) location.replace('dashboard.html'+location.search+location.hash)}
 oldLink();addEventListener('hashchange',oldLink)
 </script>
 <link rel="icon" href="portal/brand.svg"><link rel="preload" href="portal/vendor/jakarta.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,12 +13,12 @@ oldLink();addEventListener('hashchange',oldLink)
 </head><body>
 <header><div class="wrap">
 <a class="brand" href="./"><img src="portal/brand.svg" width="44" height="42" alt="">MeteoClima</a>
-<nav><a href="dashboard.html#cuaca">Peta cuaca</a><a href="dashboard.html#musiman">Musiman</a><a href="#pertanian">Pertanian</a><a href="dashboard.html#iklim">Iklim</a></nav>
+<nav><a href="dashboard.html#cuaca">Peta cuaca</a><a href="dashboard.html#musiman">Musiman</a><a href="#pertanian">Pertanian</a></nav>
 <a class="open" href="dashboard.html">Buka dasbor <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-<div class="kicker">Cuaca & iklim Indonesia</div>
+<div class="kicker">Prakiraan cuaca Indonesia</div>
 <h1>Dari langit<br>ke <em>lahan.</em></h1>
 <p>Lihat cuaca hari ini, ikuti perubahan musim, dan perkirakan waktu tanam di wilayah Anda.</p>
 <form action="dashboard.html" role="search">
@@ -39,5 +39,5 @@ oldLink();addEventListener('hashchange',oldLink)
 <small id="period"></small>
 </div></section>
 </main>
-<footer><div class="wrap"><strong>MeteoClima</strong><span>Cuaca dan iklim untuk pertanian Indonesia</span><a href="dashboard.html#beranda">Prakiraan lokal →</a></div></footer>
+<footer><div class="wrap"><strong>MeteoClima</strong><span>Prakiraan cuaca untuk pertanian Indonesia</span><a href="dashboard.html#beranda">Prakiraan lokal →</a></div></footer>
 </body></html>
