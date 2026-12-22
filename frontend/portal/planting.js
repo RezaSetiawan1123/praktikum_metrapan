@@ -1,4 +1,4 @@
-let planting=new URLSearchParams(location.search).get('view')==='tanam';
+const planting=new URLSearchParams(location.search).get('view')==='tanam';
 const seasonCaption=$('meta').textContent
 let calendarCaption='Memuat kalender hujan…'
 const mtNames=['Semua','MT I','MT II','MT III'];
@@ -25,7 +25,7 @@ function loadCalendar(data){
  calendarCaption=plantMonths[0]+' – '+plantMonths[11]+' · Ambang 50 mm per dasarian selama tiga dasarian berurutan'
  if(planting)draw()
 }
-fetch('regions.json',{cache:'no-cache'}).then(r=>r.json()).then(loadCalendar).catch(e=>{
+if(planting)fetch('regions.json',{cache:'no-cache'}).then(r=>r.json()).then(loadCalendar).catch(e=>{
  console.error(e);calendarCaption='Kalender hujan belum tersedia.';if(planting)draw()
 })
 function calendar(){

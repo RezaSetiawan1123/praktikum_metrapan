@@ -122,12 +122,6 @@ f.onpointerup=e=>{let d=drag;drag=null;if(!d||Math.hypot(e.offsetX-d[0],e.offset
  let j=at(x,y),a=$('param').selectedIndex,txt=fmt(x,2)+'°, '+fmt(y,2)+'° · '+fmt(a?val([0,5,1,2][a],j):speed(j))+' '+styles[a][2],r=$('read');r.hidden=!r.hidden&&r.textContent===txt;r.textContent=txt}
 if(/^#(?:l|t|model)=/.test(location.hash)){window.oldHash=location.hash;history.replaceState(null,'','#cuaca')}
 onhashchange=route
-addEventListener('message',e=>{
- if(e.origin!==location.origin||e.source!==$('frame').contentWindow||!['musiman','tanam'].includes(e.data?.view))return
- const hash='#'+e.data.view
- history.replaceState(null,'',hash)
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===hash))
-})
 async function checkCatalog(){
  try {
   const res=await fetch('data/output/gfs/catalog.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
