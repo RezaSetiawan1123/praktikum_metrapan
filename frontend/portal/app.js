@@ -27,11 +27,9 @@ function showPlanting(){
   note.textContent=''
   return
  }
- const result=firstWetSequence(row[2]),i=result.start
- date.textContent=i===null?(result.missing||result.pending?'Data belum cukup':'Belum memenuhi syarat hujan'):
-  ['Awal','Pertengahan','Akhir'][i%3]+' '+monthName(plantingData.months[Math.floor(i/3)])
- note.textContent='Syarat hujan minimal 50 mm per dasarian selama tiga dasarian berturut-turut.'+
-  (i===0?' Hujan mungkin sudah dimulai sebelumnya.':'')
+ const result=summaryMT(plantingData,row[2])
+ date.textContent=result.date
+ note.textContent=result.label+' · '+result.status+'. Ambang hujan 50 mm per dasarian selama tiga dasarian berturut-turut.'
 }
 fetch('portal/regions.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)
  .then(data=>{plantingData=data;showPlanting()})

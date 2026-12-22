@@ -51,12 +51,9 @@ def gfs(d):
     elif os.getenv('GITHUB_ACTIONS'):
         raise RuntimeError('Tidak ada waktu GFS lengkap. Pertahankan publikasi terakhir.')
     else:print('Belum ada grid ringkasan baru. Jalankan pipeline GFS lokal untuk menyegarkan pratinjau.')
-def cover_data(obj):
-    # Match the seasonal map's order and units (0.1 mm), excluding monthly totals.
-    areas=[[a[0],a[1],[v for i,v in enumerate(a[6]) if i%4]] for a in obj['areas']]
-    return json.dumps(dict(months=obj['months'],areas=areas),separators=(',',':'))
 
 def build():
+    from .calendar_data import calendar_data
     file=WEB/'data.js'
     d=json.loads(file.read_text().removeprefix('const D='))
     gfs(d)
@@ -68,7 +65,7 @@ def build():
     obj=json.loads(source.read_text() if source.exists() else raw+'}')
     assert len(obj['areas'])==514 and all(x[0]==y[0] for x,y in zip(obj['areas'],d['areas'],strict=True))
     d['areas']=[[a[0],a[1],a[3],a[4],a[6][::4]] for a in obj['areas']]
-    outputs.append((WEB/'regions.json',cover_data(obj)))
+    outputs.append((WEB/'regions.json',calendar_data(obj,WEB/'regions.json')))
     d['season']=[m.replace('-','') for m in obj['months']]
     print('musiman',obj['months'])
     if source.exists():

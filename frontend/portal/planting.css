@@ -44,3 +44,22 @@
  #key .when-other button{padding:8px}
  .mt-summary button{font-size:12px;gap:5px}
 }
+.planting .rain-help{display:none}
+.rain-legend{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.rain-tag{font-size:11px;display:inline-block;font-weight:600;border-radius:6px;line-height:1.4;padding:3px 7px;white-space:normal}
+.rain-tag.final{background:#d2f4e6;color:#08553f!important}
+.rain-tag.prelim{background:#fff0c4;color:#764900!important}
+.rain-tag.seas{background:#dfedff;color:#174f93!important}
+.rain-tag.none,.empty-slot{background:#edf1f5;color:#586579!important}
+#key .when-grid [data-slot]{display:grid;grid-template-columns:auto auto auto;justify-items:center;align-content:center;gap:3px}
+#key .when-grid .rain-tag{grid-column:1/-1;font-size:11px}
+.empty-slot{border:1px dashed var(--mc-edge);border-radius:10px}
+.rain-table{margin:15px 0;font-size:13px}
+.rain-table summary{font-weight:700;color:var(--mc-accent);cursor:pointer}
+.rain-table table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.rain-table td,.rain-table th{border-bottom:1px solid var(--mc-edge);padding:6px 2px;text-align:left}
+.rain-table td:nth-child(2){font-variant-numeric:tabular-nums;text-align:right;padding-right:7px}
+@media(max-width:660px){
+ #key .when-grid [data-slot]{grid-template-columns:auto auto}
+ #key .when-grid .rain-tag{padding:2px;font-size:10px}
+}

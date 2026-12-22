@@ -96,12 +96,30 @@ jobs:
           path: backend/hybrid/cache/seas
           key: reza-seas-v1-${{ steps.periode.outputs.seas }}
 
+      - name: Pulihkan arsip dasarian
+        uses: actions/cache/restore@v4
+        with:
+          path: backend/hybrid/cache/plant
+          key: mt-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mt-v1-
+
+      - name: Perbarui CHIRPS Final dan Preliminary
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python -m backend.hybrid.chirps
+
       - name: Satukan beranda dan peta
         run: |
           if [ "${{ steps.ambilseas.outcome }}" = "failure" ]; then
             echo "::warning::Prakiraan SEAS5 gagal diperbarui. Gunakan edisi terakhir yang tersedia dan periksa tanggal di peta."
           fi
           python -m backend.hybrid.build
+
+      - name: Simpan arsip hujan dan prakiraan bulan berjalan
+        uses: actions/cache/save@v4
+        with:
+          path: backend/hybrid/cache/plant
+          key: mt-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

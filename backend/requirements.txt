@@ -4,3 +4,4 @@ pillow
 xarray
 cfgrib
 eccodes
+rasterio>=1.4,<2

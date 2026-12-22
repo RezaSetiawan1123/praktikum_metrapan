@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const input=el('region'), list=el('matches'), select=el('district');
 const dashboard=(name,tab='beranda')=>'dashboard.html?wilayah='+encodeURIComponent(name)+'#'+tab;
-let entries=[],active=-1,choices=[],months=[],unavailable=false;
+let entries=[],active=-1,choices=[],unavailable=false;
 const normalize=s=>s.toLowerCase().trim().replace(/\s+/g,' ');
 function closeList(){
  list.hidden=true;active=-1;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')
@@ -43,17 +43,16 @@ input.form.onsubmit=e=>{
 };
 document.addEventListener('pointerdown',e=>{if(!input.form.contains(e.target))closeList()});
 input.form.onfocusout=e=>{if(!input.form.contains(e.relatedTarget)&&!list.matches(':hover'))closeList()};
-const month=s=>new Date(s+'-01T12:00Z').toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'});
+let cropData
 function render(){
- const [name,province,values]=entries[+select.value],r=firstWetSequence(values),i=r.start;
- const text=i===null?(r.missing||r.pending?'Data belum cukup':'Belum memenuhi syarat hujan'):['Awal','Pertengahan','Akhir'][i%3]+' '+month(months[Math.floor(i/3)]);
- el('outlook').textContent=text;
- el('period').textContent='Periode prakiraan '+month(months[0])+' – '+month(months.at(-1))+' · ECMWF SEAS5'+(i===0?'. Hujan mungkin sudah dimulai sebelumnya.':'');
+ const [name,province,values]=entries[+select.value],result=summaryMT(cropData,values)
+ el('outlook').textContent=result.date
+ el('period').textContent=result.label+' · '+result.status
  el('plant').href=dashboard(name,'tanam')
 }
 select.onchange=render;
 fetch('portal/regions.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
- months=data.months;entries=data.areas;
+ cropData=data;entries=data.areas;
  select.replaceChildren(...entries.map(([name,province],i)=>new Option(name+' · '+province,i)));
  select.value=String(Math.max(0,entries.findIndex(a=>a[0]==='Kota Bandar Lampung')));
  select.disabled=false;render()
